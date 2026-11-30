@@ -13,11 +13,11 @@ Requires Node 24 (see `.node-version`) and pnpm.
 | `pnpm dev`        | Start the dev server                                      |
 | `pnpm build`      | Build the site to `dist/`                                 |
 | `pnpm preview`    | Serve `dist/` locally                                     |
-| `pnpm lint`       | Biome lint and format check                               |
-| `pnpm format`     | Biome lint and format, writing fixes                      |
-| `pnpm check`      | `astro check` (types and diagnostics)                     |
+| `pnpm check`      | Biome lint, formatting, and import order; changes nothing |
+| `pnpm fix`        | The same Biome checks, writing every safe fix             |
+| `pnpm typecheck`  | `astro check` (types and diagnostics)                     |
 | `pnpm lighthouse` | Lighthouse CI against `dist/`; fails on any score < 100   |
-| `pnpm verify`     | `lint`, `check` and `build`                               |
+| `pnpm verify`     | `check`, `typecheck` and `build`                          |
 
 ## Layout
 
@@ -30,7 +30,7 @@ Requires Node 24 (see `.node-version`) and pnpm.
 
 ## CI
 
-Every pull request runs `pnpm lint`, `pnpm check`, `pnpm build` and `pnpm lighthouse`. Lighthouse runs with mobile emulation and the job fails if Performance, Accessibility, Best Practices or SEO is under 100.
+Every pull request runs `pnpm check`, `pnpm typecheck`, `pnpm build` and `pnpm lighthouse`. Lighthouse runs with mobile emulation and the job fails if Performance, Accessibility, Best Practices or SEO is under 100.
 
 ## Deploy
 
