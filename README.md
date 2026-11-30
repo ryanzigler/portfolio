@@ -8,16 +8,16 @@ It is a static Astro site styled with Tailwind v4. It ships no client JavaScript
 
 Requires Node 24 (see `.node-version`) and pnpm.
 
-| Command           | What it does                                              |
-| ----------------- | --------------------------------------------------------- |
-| `pnpm dev`        | Start the dev server                                      |
-| `pnpm build`      | Build the site to `dist/`                                 |
-| `pnpm preview`    | Serve `dist/` locally                                     |
-| `pnpm check`      | Biome lint, formatting, and import order; changes nothing |
-| `pnpm fix`        | The same Biome checks, writing every safe fix             |
-| `pnpm typecheck`  | `astro check` (types and diagnostics)                     |
-| `pnpm lighthouse` | Lighthouse CI against `dist/`; fails on any score < 100   |
-| `pnpm verify`     | `check`, `typecheck` and `build`                          |
+| Command            | What it does                                            |
+| ------------------ | ------------------------------------------------------- |
+| `pnpm dev`         | Start the dev server                                    |
+| `pnpm build`       | Build the site to `dist/`                               |
+| `pnpm preview`     | Serve `dist/` locally                                   |
+| `pnpm check`       | Biome lint, formatting, and import order, writing fixes |
+| `pnpm check:ci`    | The same Biome checks without writing anything          |
+| `pnpm check-types` | `astro check` (types and diagnostics)                   |
+| `pnpm lighthouse`  | Lighthouse CI against `dist/`; fails on any score < 100 |
+| `pnpm verify`      | `check:ci`, `check-types` and `build`                   |
 
 ## Layout
 
@@ -30,7 +30,7 @@ Requires Node 24 (see `.node-version`) and pnpm.
 
 ## CI
 
-Every pull request runs `pnpm check`, `pnpm typecheck`, `pnpm build` and `pnpm lighthouse`. Lighthouse runs with mobile emulation and the job fails if Performance, Accessibility, Best Practices or SEO is under 100.
+Every pull request runs `pnpm check:ci`, `pnpm check-types`, `pnpm build` and `pnpm lighthouse`. Lighthouse runs with mobile emulation and the job fails if Performance, Accessibility, Best Practices or SEO is under 100.
 
 ## Deploy
 

@@ -11,11 +11,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "biome check",
-    "fix": "biome check --write",
-    "typecheck": "astro check",
+    "check": "biome check --write",
+    "check:ci": "biome check",
+    "check-types": "astro check",
     "lighthouse": "lhci autorun",
-    "verify": "pnpm check && pnpm typecheck && pnpm build"
+    "verify": "pnpm check:ci && pnpm check-types && pnpm build"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.10",
