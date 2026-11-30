@@ -1,17 +1,17 @@
 ---
-import { Font } from "astro:assets";
-import SiteFooter from "@/components/SiteFooter.astro";
-import { OG_IMAGE_SIZE } from "@/data/og";
-import { SITE } from "@/data/site";
-import { THEME, THEME_CSS } from "@/data/theme";
-import "@/styles/global.css";
+import { Font } from 'astro:assets';
+import SiteFooter from '@/components/SiteFooter.astro';
+import { OG_IMAGE_SIZE } from '@/data/og';
+import { SITE } from '@/data/site';
+import { THEME, THEME_CSS } from '@/data/theme';
+import '@/styles/global.css';
 
 interface Props {
   description: string;
   isIndexable?: boolean;
   ogImageAlt: string;
   ogImageSlug: string;
-  ogType?: "article" | "website";
+  ogType?: 'article' | 'website';
   title: string;
 }
 
@@ -20,7 +20,7 @@ const {
   isIndexable = true,
   ogImageAlt,
   ogImageSlug,
-  ogType = "website",
+  ogType = 'website',
   title,
 } = Astro.props;
 
@@ -31,26 +31,26 @@ const ogImageUrl = new URL(`/og/${ogImageSlug}.png`, Astro.site);
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
     <title>{title}</title>
-    <meta content={description} name="description" />
+    <meta content={description} name="description">
     {!isIndexable && <meta content="noindex" name="robots" />}
     {isIndexable && <link href={canonicalUrl} rel="canonical" />}
-    <link href="/favicon.ico" rel="icon" sizes="32x32" />
-    <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
-    <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
-    <link href="/sitemap-index.xml" rel="sitemap" />
+    <link href="/favicon.ico" rel="icon" sizes="32x32">
+    <link href="/favicon.svg" rel="icon" type="image/svg+xml">
+    <link href="/apple-touch-icon.png" rel="apple-touch-icon">
+    <link href="/sitemap-index.xml" rel="sitemap">
     <meta
       content={THEME.light.canvas}
       media="(prefers-color-scheme: light)"
       name="theme-color"
-    />
+    >
     <meta
       content={THEME.dark.canvas}
       media="(prefers-color-scheme: dark)"
       name="theme-color"
-    />
+    >
 
     {isIndexable && (
       <>

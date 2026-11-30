@@ -35,8 +35,8 @@
   }
 
   ::selection {
-    background-color: var(--accent);
     color: var(--canvas);
+    background-color: var(--accent);
   }
 }
 
@@ -54,12 +54,12 @@
     }
 
     & code {
+      padding: 0.1em 0.3em;
+      font-family: var(--font-geist-mono);
+      font-size: 0.875em;
       background-color: var(--surface);
       border: 1px solid var(--line);
       border-radius: 0.25rem;
-      font-family: var(--font-geist-mono);
-      font-size: 0.875em;
-      padding: 0.1em 0.3em;
     }
   }
 }

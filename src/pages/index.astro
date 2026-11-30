@@ -34,19 +34,20 @@ const personSchema = {
 
   <main id="main">
     <div class="pt-20 pb-16 sm:pt-32 sm:pb-24">
-    <h1 class="text-5xl font-semibold tracking-tighter sm:text-7xl">
-      {SITE.name}
-    </h1>
-    <p class="mt-4 font-mono text-sm tracking-widest text-accent uppercase">
-      {SITE.role}
-    </p>
-    <p class="mt-8 max-w-xl text-2xl/9 text-balance text-muted sm:text-3xl/10">
-      {SITE.statement}
-    </p>
-    <nav aria-label="Contact" class="mt-8">
-      <ul class="flex flex-wrap gap-x-6 font-mono text-sm">
-        {
-          CONTACT_LINKS.map(({ href, label }) => (
+      <h1 class="text-5xl font-semibold tracking-tighter sm:text-7xl">
+        {SITE.name}
+      </h1>
+      <p class="mt-4 font-mono text-sm tracking-widest text-accent uppercase">
+        {SITE.role}
+      </p>
+      <p
+        class="mt-8 max-w-xl text-2xl/9 text-balance text-muted sm:text-3xl/10"
+      >
+        {SITE.statement}
+      </p>
+      <nav aria-label="Contact" class="mt-8">
+        <ul class="flex flex-wrap gap-x-6 font-mono text-sm">
+          {CONTACT_LINKS.map(({ href, label }) => (
             <li>
               <a
                 class="inline-block py-2 underline decoration-muted decoration-1 underline-offset-4 hover:decoration-accent"
@@ -55,19 +56,18 @@ const personSchema = {
                 {label}
               </a>
             </li>
-          ))
-        }
-      </ul>
-    </nav>
+          ))}
+        </ul>
+      </nav>
     </div>
 
     <PageSection id="about" title="About">
       <div class="prose max-w-prose text-lg/8">
         <p>
-          I'm a Staff Engineer at Cro Metrics. I joined in 2021 as an
-          Experiment Engineer building client-side A/B tests, and the work
-          since has been full site rebuilds, CMS architecture, internal
-          tooling, and AI-assisted tools.
+          I'm a Staff Engineer at Cro Metrics. I joined in 2021 as an Experiment
+          Engineer building client-side A/B tests, and the work since has been
+          full site rebuilds, CMS architecture, internal tooling, and
+          AI-assisted tools.
         </p>
         <p>
           I've led teams of 5–7 engineers on full rebuilds of global,
@@ -79,26 +79,22 @@ const personSchema = {
 
     <PageSection id="work" title="Selected work">
       <ul class="flex flex-col gap-6">
-        {
-          entries.map((entry) => (
-            <li>
-              <WorkCard entry={entry} />
-            </li>
-          ))
-        }
+        {entries.map((entry) => (
+          <li>
+            <WorkCard entry={entry} />
+          </li>
+        ))}
       </ul>
     </PageSection>
 
     <PageSection id="skills" title="Skills">
       <dl class="grid gap-y-5 sm:grid-cols-[9rem_1fr] sm:gap-x-6">
-        {
-          SKILL_GROUPS.map(({ label, skills }) => (
-            <>
-              <dt class="font-mono text-sm/7 text-muted">{label}</dt>
-              <dd class="-mt-4 sm:mt-0">{skills.join(', ')}</dd>
-            </>
-          ))
-        }
+        {SKILL_GROUPS.map(({ label, skills }) => (
+          <>
+            <dt class="font-mono text-sm/7 text-muted">{label}</dt>
+            <dd class="-mt-4 sm:mt-0">{skills.join(', ')}</dd>
+          </>
+        ))}
       </dl>
     </PageSection>
   </main>

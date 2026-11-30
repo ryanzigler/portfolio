@@ -1,6 +1,6 @@
 ---
-import MetricList from "@/components/MetricList.astro";
-import { getWorkPath, type WorkEntry } from "@/lib/work";
+import MetricList from '@/components/MetricList.astro';
+import { getWorkPath, type WorkEntry } from '@/lib/work';
 
 interface Props {
   entry: WorkEntry;
@@ -10,7 +10,9 @@ const { entry } = Astro.props;
 const { metrics, summary, title } = entry.data;
 ---
 
-<article class="group relative -mx-4 flex flex-col gap-4 rounded-lg p-4 transition-colors hover:bg-surface">
+<article
+  class="group relative -mx-4 flex flex-col gap-4 rounded-lg p-4 transition-colors hover:bg-surface"
+>
   <h3 class="text-xl font-medium tracking-tight">
     <a
       class="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
