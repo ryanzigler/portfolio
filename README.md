@@ -25,7 +25,8 @@ Requires Node 24 (see `.node-version`) and pnpm.
 - `src/pages/` holds the home page, `/work/[slug]`, the 404 page, `robots.txt` and the `/og/[slug].png` images.
 - `src/data/` holds the site metadata, the skills list, and the theme colors (`theme.ts` is the one place they are defined).
 - `src/lib/` renders the Open Graph images and the icons at build time.
-- `public/_headers` sets the security and cache headers on Cloudflare Pages.
+- `public/_headers` sets the security and cache headers Cloudflare serves.
+- `wrangler.jsonc` tells Cloudflare Workers to serve `dist/` as static assets.
 
 ## CI
 
@@ -33,4 +34,4 @@ Every pull request runs `pnpm lint`, `pnpm check`, `pnpm build` and `pnpm lighth
 
 ## Deploy
 
-Cloudflare Pages builds the site with `pnpm build` and serves `dist/`. A preview deploy uses its own `*.pages.dev` URL for canonical and Open Graph URLs; `main` uses `https://zigler.xyz`.
+The site runs on Cloudflare Workers as static assets, with no Worker script. Cloudflare's Git integration builds every push with `pnpm build`; `main` deploys to production and other branches get a preview URL.
