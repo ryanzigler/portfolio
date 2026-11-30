@@ -1,13 +1,13 @@
 {
   /**
-   * Use Prettier as the default formatter for Astro files
+   * Format Astro files with Biome, the formatter CI checks them with
    */
   "[astro]": {
     "editor.codeActionsOnSave": {
       "source.fixAll": "never",
       "source.organizeImports": "never"
     },
-    "editor.defaultFormatter": "astro-build.astro-vscode"
+    "editor.defaultFormatter": "biomejs.biome"
   },
   /**
    * Enable content intellisense for Astro
