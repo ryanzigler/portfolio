@@ -4,12 +4,6 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
 import { SITE } from './src/data/site.ts';
 
-const PRODUCTION_BRANCH = 'main';
-
-const { CF_PAGES_BRANCH, CF_PAGES_URL } = process.env;
-const isPreviewDeploy =
-  CF_PAGES_URL !== undefined && CF_PAGES_BRANCH !== PRODUCTION_BRANCH;
-
 const VARIABLE_WEIGHT_RANGE = '100 900';
 
 export default defineConfig({
@@ -56,7 +50,7 @@ export default defineConfig({
   markdown: {
     processor: satteri({ features: { smartPunctuation: false } }),
   },
-  site: isPreviewDeploy ? CF_PAGES_URL : SITE.url,
+  site: SITE.url,
   trailingSlash: 'always',
   vite: {
     plugins: [tailwindcss()],
