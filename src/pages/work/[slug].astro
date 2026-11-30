@@ -1,0 +1,108 @@
+---
+import { render } from 'astro:content';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import HomeLink from '@/components/HomeLink.astro';
+import MetricList from '@/components/MetricList.astro';
+import { SITE } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getWorkEntries, getWorkPath } from '@/lib/work';
+
+export const getStaticPaths = (async () => {
+  const entries = await getWorkEntries();
+
+  return entries.map((entry, index) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      nextEntry: entries[(index + 1) % entries.length] ?? entry,
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { entry, nextEntry } = Astro.props;
+const { description, link, metrics, stack, summary, title } = entry.data;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  description={description}
+  ogImageAlt={`${title}. ${summary}`}
+  ogImageSlug={entry.id}
+  ogType="article"
+  title={`${title} · ${SITE.name}`}
+>
+  <HomeLink />
+
+  <main id="main">
+    <article>
+      <header class="pt-12 pb-10 sm:pt-20">
+        <p class="font-mono text-sm tracking-widest text-accent uppercase">
+          Selected work
+        </p>
+        <h1
+          class="mt-4 text-4xl font-semibold tracking-tighter text-balance sm:text-5xl"
+        >
+          {title}
+        </h1>
+        <p class="mt-6 max-w-prose text-xl/8 text-muted">{summary}</p>
+      </header>
+
+      <section
+        aria-label="Results"
+        class="rounded-lg border border-line bg-surface p-6"
+      >
+        <MetricList metrics={metrics} />
+      </section>
+
+      <div class="prose max-w-prose py-10 text-lg/8">
+        <Content />
+      </div>
+
+      <footer class="flex flex-col gap-6 border-t border-line pt-8">
+        <div>
+          <h2 class="font-mono text-sm tracking-widest text-muted uppercase">
+            Stack
+          </h2>
+          <ul class="mt-3 flex flex-wrap gap-2 font-mono text-sm">
+            {
+              stack.map((technology) => (
+                <li class="rounded border border-line px-2 py-1">
+                  {technology}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        {
+          link !== undefined && (
+            <p>
+              <a
+                class="inline-block py-2 text-accent underline underline-offset-4"
+                href={link.href}
+              >
+                {link.label}
+              </a>
+            </p>
+          )
+        }
+      </footer>
+    </article>
+
+    <nav aria-label="More work" class="mt-16 border-t border-line pt-8">
+      <a class="group block py-2" href={getWorkPath(nextEntry)}>
+        <span class="font-mono text-sm text-muted">Next</span>
+        <span class="mt-1 block text-xl font-medium tracking-tight">
+          {nextEntry.data.title}
+          <span
+            aria-hidden="true"
+            class="ml-1 inline-block text-accent transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+          >
+            →
+          </span>
+        </span>
+      </a>
+    </nav>
+  </main>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import HomeLink from '@/components/HomeLink.astro';
+import { HOME_OG_SLUG } from '@/data/og';
+import { SITE } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  description="This page doesn't exist."
+  isIndexable={false}
+  ogImageAlt={`${SITE.name}, ${SITE.role}`}
+  ogImageSlug={HOME_OG_SLUG}
+  title={`Page not found · ${SITE.name}`}
+>
+  <HomeLink />
+
+  <main class="py-24 sm:py-32" id="main">
+    <p class="font-mono text-sm tracking-widest text-accent uppercase">404</p>
+    <h1 class="mt-4 text-4xl font-semibold tracking-tighter sm:text-5xl">
+      Page not found
+    </h1>
+    <p class="mt-6 max-w-prose text-xl/8 text-muted">
+      There is nothing at this URL. The{' '}
+      <a class="text-ink underline underline-offset-4" href="/">home page</a>
+      {' '}has everything on the site.
+    </p>
+  </main>
+</BaseLayout>

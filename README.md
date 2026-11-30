@@ -1,0 +1,36 @@
+# portfolio
+
+Source for [zigler.xyz](https://zigler.xyz): one home page and four short write-ups.
+
+It is a static Astro site styled with Tailwind v4. It ships no client JavaScript, self-hosts its fonts from npm packages, follows `prefers-color-scheme` for light and dark, and generates its Open Graph images at build time.
+
+## Commands
+
+Requires Node 24 (see `.node-version`) and pnpm.
+
+| Command           | What it does                                              |
+| ----------------- | --------------------------------------------------------- |
+| `pnpm dev`        | Start the dev server                                      |
+| `pnpm build`      | Build the site to `dist/`                                 |
+| `pnpm preview`    | Serve `dist/` locally                                     |
+| `pnpm lint`       | Biome lint and format check                               |
+| `pnpm format`     | Biome lint and format, writing fixes                      |
+| `pnpm check`      | `astro check` (types and diagnostics)                     |
+| `pnpm lighthouse` | Lighthouse CI against `dist/`; fails on any score < 100   |
+| `pnpm verify`     | `lint`, `check` and `build`                               |
+
+## Layout
+
+- `src/content/work/` holds the write-ups as Markdown. The frontmatter schema is in `src/content.config.ts`.
+- `src/pages/` holds the home page, `/work/[slug]`, the 404 page, `robots.txt` and the `/og/[slug].png` images.
+- `src/data/` holds the site metadata, the skills list, and the theme colors (`theme.ts` is the one place they are defined).
+- `src/lib/` renders the Open Graph images and the icons at build time.
+- `public/_headers` sets the security and cache headers on Cloudflare Pages.
+
+## CI
+
+Every pull request runs `pnpm lint`, `pnpm check`, `pnpm build` and `pnpm lighthouse`. Lighthouse runs with mobile emulation and the job fails if Performance, Accessibility, Best Practices or SEO is under 100.
+
+## Deploy
+
+Cloudflare Pages builds the site with `pnpm build` and serves `dist/`. A preview deploy uses its own `*.pages.dev` URL for canonical and Open Graph URLs; `main` uses `https://zigler.xyz`.

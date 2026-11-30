@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+}
+
+@theme inline {
+  --color-accent: var(--accent);
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    scroll-padding-top: 2rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--canvas);
+  }
+}
+
+@layer components {
+  .prose {
+    & > * + * {
+      margin-block-start: 1.25em;
+    }
+
+    & a {
+      color: var(--accent);
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    & code {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 0.25rem;
+      font-family: var(--font-geist-mono);
+      font-size: 0.875em;
+      padding: 0.1em 0.3em;
+    }
+  }
+}

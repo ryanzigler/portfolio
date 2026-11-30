@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+<section
+  aria-labelledby={headingId}
+  class="grid gap-x-8 gap-y-6 border-t border-line py-12 sm:grid-cols-[8rem_1fr] sm:py-16"
+  id={id}
+>
+  <h2
+    class="font-mono text-sm tracking-widest text-muted uppercase"
+    id={headingId}
+  >
+    {title}
+  </h2>
+  <div class="min-w-0">
+    <slot />
+  </div>
+</section>
