@@ -1,17 +1,17 @@
 ---
-import { Font } from 'astro:assets';
-import SiteFooter from '@/components/SiteFooter.astro';
-import { OG_IMAGE_SIZE } from '@/data/og';
-import { SITE } from '@/data/site';
-import { THEME, THEME_CSS } from '@/data/theme';
-import '@/styles/global.css';
+import { Font } from "astro:assets";
+import SiteFooter from "@/components/SiteFooter.astro";
+import { OG_IMAGE_SIZE } from "@/data/og";
+import { SITE } from "@/data/site";
+import { THEME, THEME_CSS } from "@/data/theme";
+import "@/styles/global.css";
 
 interface Props {
   description: string;
   isIndexable?: boolean;
   ogImageAlt: string;
   ogImageSlug: string;
-  ogType?: 'article' | 'website';
+  ogType?: "article" | "website";
   title: string;
 }
 
@@ -20,7 +20,7 @@ const {
   isIndexable = true,
   ogImageAlt,
   ogImageSlug,
-  ogType = 'website',
+  ogType = "website",
   title,
 } = Astro.props;
 
@@ -52,39 +52,32 @@ const ogImageUrl = new URL(`/og/${ogImageSlug}.png`, Astro.site);
       name="theme-color"
     />
 
-    {
-      isIndexable && (
-        <>
-          <meta content={SITE.name} property="og:site_name" />
-          <meta content={ogType} property="og:type" />
-          <meta content={title} property="og:title" />
-          <meta content={description} property="og:description" />
-          <meta content={canonicalUrl} property="og:url" />
-          <meta content={ogImageUrl} property="og:image" />
-          <meta
-            content={String(OG_IMAGE_SIZE.width)}
-            property="og:image:width"
-          />
-          <meta
-            content={String(OG_IMAGE_SIZE.height)}
-            property="og:image:height"
-          />
-          <meta content={ogImageAlt} property="og:image:alt" />
-          <meta content="summary_large_image" name="twitter:card" />
-        </>
-      )
-    }
+    {isIndexable && (
+      <>
+        <meta content={SITE.name} property="og:site_name" />
+        <meta content={ogType} property="og:type" />
+        <meta content={title} property="og:title" />
+        <meta content={description} property="og:description" />
+        <meta content={canonicalUrl} property="og:url" />
+        <meta content={ogImageUrl} property="og:image" />
+        <meta content={String(OG_IMAGE_SIZE.width)} property="og:image:width" />
+        <meta
+          content={String(OG_IMAGE_SIZE.height)}
+          property="og:image:height"
+        />
+        <meta content={ogImageAlt} property="og:image:alt" />
+        <meta content="summary_large_image" name="twitter:card" />
+      </>
+    )}
 
     <style is:inline set:html={THEME_CSS}></style>
     <Font cssVariable="--font-geist" preload />
     <Font cssVariable="--font-geist-mono" />
     <slot name="head" />
   </head>
-  <body
-    class="bg-canvas font-sans text-base/7 text-ink antialiased"
-  >
+  <body class="bg-canvas font-sans text-base/7 text-ink antialiased">
     <a
-      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:rounded focus:bg-surface focus:px-3 focus:py-2"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:rounded-sm focus:bg-surface focus:px-3 focus:py-2"
       href="#main"
     >
       Skip to content

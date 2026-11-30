@@ -1,15 +1,14 @@
 ---
-import HomeLink from '@/components/HomeLink.astro';
-import { HOME_OG_SLUG } from '@/data/og';
-import { SITE } from '@/data/site';
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import HomeLink from "@/components/HomeLink.astro";
+import { SITE } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
   description="This page doesn't exist."
   isIndexable={false}
   ogImageAlt={`${SITE.name}, ${SITE.role}`}
-  ogImageSlug={HOME_OG_SLUG}
+  ogImageSlug="home"
   title={`Page not found · ${SITE.name}`}
 >
   <HomeLink />
@@ -20,9 +19,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       Page not found
     </h1>
     <p class="mt-6 max-w-prose text-xl/8 text-muted">
-      There is nothing at this URL. The{' '}
-      <a class="text-ink underline underline-offset-4" href="/">home page</a>
-      {' '}has everything on the site.
+      There is nothing at this URL. The{" "}
+      <a class="text-ink underline underline-offset-4" href="/">
+        home page
+      </a>{" "}
+      has everything on the site.
     </p>
   </main>
 </BaseLayout>

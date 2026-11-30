@@ -1,5 +1,4 @@
 import type { APIRoute, GetStaticPaths, InferGetStaticPropsType } from 'astro';
-import { HOME_OG_SLUG } from '@/data/og';
 import { SITE } from '@/data/site';
 import { renderOgImage } from '@/lib/og';
 import { getWorkEntries } from '@/lib/work';
@@ -9,7 +8,7 @@ export const getStaticPaths = (async () => {
 
   return [
     {
-      params: { slug: HOME_OG_SLUG },
+      params: { slug: 'home' },
       props: { detail: SITE.statement, eyebrow: SITE.role, title: SITE.name },
     },
     ...entries.map(({ data, id }) => ({

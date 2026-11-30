@@ -1,0 +1,74 @@
+{
+  /**
+   * Use Prettier as the default formatter for Astro files
+   */
+  "[astro]": {
+    "editor.codeActionsOnSave": {
+      "source.fixAll": "never",
+      "source.organizeImports": "never"
+    },
+    "editor.defaultFormatter": "astro-build.astro-vscode"
+  },
+  /**
+   * Enable content intellisense for Astro
+   */
+  "astro.content-intellisense": true,
+  /**
+   * Run only Biome and ESLint on save; the generic actions also trigger
+   * TypeScript's organize imports, which undoes Biome's import sorting
+   */
+  "editor.codeActionsOnSave": {
+    "source.action.noDuplicateClasses.biome": "explicit",
+    "source.action.useSortedAttributes.biome": "explicit",
+    "source.action.useSortedInterfaceMembers.biome": "explicit",
+    "source.action.useSortedKeys.biome": "explicit",
+    "source.action.useSortedProperties.biome": "explicit",
+    "source.fixAll.biome": "explicit",
+    "source.organizeImports.biome": "explicit"
+  },
+  /**
+   * Use Biome as the default formatter
+   */
+  "editor.defaultFormatter": "biomejs.biome",
+  /**
+   * Format the file on save
+   */
+  "editor.formatOnSave": true,
+  /**
+   * Enable quick suggestions for strings which is useful for Tailwind CSS classes
+   */
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+  /**
+   * Enable ESLint for .astro, .js, .jsx, .ts, and .tsx files
+   */
+  "eslint.validate": [
+    "astro",
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
+
+  /**
+   * Enable file associations for CSS, SVG, and HTML files
+   * - Associating SVG files with HTML will allow Prettier to format the SVG
+   */
+  "files.associations": {
+    "*.css": "tailwindcss",
+    "*.svg": "html"
+  },
+  "js/ts.experimental.useTsgo": false,
+
+  /**
+   * Use the project's TypeScript installation instead of the version bundled with VS Code
+   */
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+
+  /**
+   * Allows the use of Tailwind's utility classses in Emmet completions,
+   * E.g. `div.bg-red-500.uppercase` will be expanded to `<div class="bg-red-500 uppercase"></div>`.
+   */
+  "tailwindCSS.emmetCompletions": true
+}

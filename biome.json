@@ -4,9 +4,12 @@
     "actions": {
       "source": {
         "organizeImports": "on",
-        "useSortedKeys": "on"
+        "useSortedInterfaceMembers": "on",
+        "useSortedKeys": "on",
+        "useSortedProperties": "on"
       }
-    }
+    },
+    "includes": ["**", "!**/package.json"]
   },
   "css": {
     "parser": {
@@ -22,7 +25,10 @@
     "lineWidth": 80
   },
   "html": {
-    "experimentalFullSupportEnabled": true
+    "experimentalFullSupportEnabled": true,
+    "formatter": {
+      "enabled": true
+    }
   },
   "javascript": {
     "formatter": {
@@ -41,7 +47,7 @@
   },
   "overrides": [
     {
-      "includes": ["astro.config.mjs"],
+      "includes": ["astro.config.ts", "eslint.config.ts"],
       "linter": {
         "rules": {
           "style": {

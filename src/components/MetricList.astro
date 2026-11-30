@@ -1,29 +1,16 @@
 ---
-import type { WorkEntry } from '@/lib/work';
+import Metric from "@/components/Metric.astro";
+import type { WorkEntry } from "@/lib/work";
 
 interface Props {
-  metrics: WorkEntry['data']['metrics'];
+  metrics: WorkEntry["data"]["metrics"];
 }
 
 const { metrics } = Astro.props;
 ---
 
 <dl class="grid grid-cols-2 gap-x-6 gap-y-4 font-mono text-sm">
-  {
-    metrics.map(({ after, before, label }) => (
-      <div class="flex flex-col-reverse">
-        <dt class="text-xs text-muted">{label}</dt>
-        <dd class="flex flex-wrap items-baseline gap-x-2 text-ink">
-          {before !== undefined && (
-            <>
-              <span class="text-muted">{before}</span>
-              <span aria-hidden="true" class="text-accent">→</span>
-              <span class="sr-only">{' to '}</span>
-            </>
-          )}
-          <span>{after}</span>
-        </dd>
-      </div>
-    ))
-  }
+  {metrics.map((metric) => (
+    <Metric {...metric} />
+  ))}
 </dl>
