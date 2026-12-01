@@ -16,6 +16,7 @@ const work = defineCollection({
     link: z.object({ href: z.url(), label: z.string() }).optional(),
     metrics: z.array(metric).min(1).max(4),
     order: z.number().int().positive(),
+    role: z.string().max(40),
     stack: z.array(z.string()).min(1),
     summary: z.string().max(OG_TEXT_LIMITS.summary),
     title: z.string().max(OG_TEXT_LIMITS.title),

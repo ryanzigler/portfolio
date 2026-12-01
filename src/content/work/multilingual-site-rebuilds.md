@@ -2,6 +2,7 @@
 title: Multilingual site rebuilds and performance
 summary: Led teams of 5–7 engineers on full rebuilds of global sites spanning 4,000+ pages and 7–11 locales.
 description: Full rebuilds of global, multilingual websites that took Lighthouse Performance from 22–31 to 97–98 and LCP from 14.4s to 0.8s.
+role: Tech lead, teams of 5–7
 order: 1
 metrics:
   - label: Lighthouse Performance

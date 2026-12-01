@@ -9,12 +9,11 @@ export const SITE = {
   url: `https://zigler.xyz`,
 } as const;
 
-export const CONTACT_LINKS = [
+export const CONTACT_EMAIL = 'ryan@zigler.xyz';
+
+export const PROFILE_LINKS = [
   { href: 'https://github.com/ryanzigler', label: 'GitHub' },
   { href: 'https://www.linkedin.com/in/ryanzigler', label: 'LinkedIn' },
-  { href: `mailto:ryan@zigler.xyz`, label: 'ryan@zigler.xyz' },
 ] as const;
 
-export const PROFILE_URLS = CONTACT_LINKS.filter(({ href }) =>
-  href.startsWith('https://'),
-).map(({ href }) => href);
+export const PROFILE_URLS = PROFILE_LINKS.map(({ href }) => href);

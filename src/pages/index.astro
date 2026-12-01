@@ -1,13 +1,26 @@
 ---
+import LoadTimeline from '@/components/LoadTimeline.astro';
 import PageSection from '@/components/PageSection.astro';
 import WorkCard from '@/components/WorkCard.astro';
 import { HOME_OG_SLUG } from '@/data/og';
-import { CONTACT_LINKS, PROFILE_URLS, SITE } from '@/data/site';
+import { TIMELINE_SOURCE_SLUG } from '@/data/performance';
+import { PROFILE_URLS, SITE } from '@/data/site';
 import { SKILL_GROUPS } from '@/data/skills';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getWorkEntries } from '@/lib/work';
 
 const entries = await getWorkEntries();
+const [featuredEntry, ...otherEntries] = entries;
+const timelineEntry = entries.find(({ id }) => id === TIMELINE_SOURCE_SLUG);
+
+const OTHER_ENTRY_SPANS = ['lg:col-span-3', 'lg:col-span-3', 'lg:col-span-6'];
+
+const CI_STEPS = [
+  { command: 'pnpm check:ci', detail: 'Biome and ESLint' },
+  { command: 'pnpm check-types', detail: 'astro check' },
+  { command: 'pnpm build', detail: 'static, no client JS' },
+  { command: 'pnpm lighthouse', detail: 'every category = 100' },
+] as const;
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -31,75 +44,121 @@ const personSchema = {
     slot="head"
     type="application/ld+json"
   />
-
   <main id="main">
-    <div class="pt-20 pb-16 sm:pt-32 sm:pb-24">
-    <h1 class="text-5xl font-semibold tracking-tighter sm:text-7xl">
-      {SITE.name}
-    </h1>
-    <p class="mt-4 font-mono text-sm tracking-widest text-accent uppercase">
-      {SITE.role}
-    </p>
-    <p class="mt-8 max-w-xl text-2xl/9 text-balance text-muted sm:text-3xl/10">
-      {SITE.statement}
-    </p>
-    <nav aria-label="Contact" class="mt-8">
-      <ul class="flex flex-wrap gap-x-6 font-mono text-sm">
-        {
-          CONTACT_LINKS.map(({ href, label }) => (
-            <li>
-              <a
-                class="inline-block py-2 underline decoration-muted decoration-1 underline-offset-4 hover:decoration-accent"
-                href={href}
-              >
-                {label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-    </div>
+    <section class="py-16 sm:pt-24">
+      <p class="font-mono text-sm text-muted">
+        {SITE.name} — {SITE.role}, front-end platforms
+      </p>
+      <h1
+        class="mt-6 text-[clamp(3.5rem,10vw,9.25rem)]/[0.9] font-extrabold tracking-[-0.055em]"
+      >
+        Fast by{' '}<br><span class="text-accent">default.</span>
+      </h1>
+      <p class="mt-9 max-w-2xl text-xl/normal text-soft sm:text-2xl/normal">
+        I lead rebuilds of big, global, multilingual sites and build the tooling
+        that keeps them fast long after launch.
+      </p>
+    </section>
 
-    <PageSection id="about" title="About">
-      <div class="prose max-w-prose text-lg/8">
-        <p>
-          I'm a Staff Engineer at Cro Metrics. I joined in 2021 as an
-          Experiment Engineer building client-side A/B tests, and the work
-          since has been full site rebuilds, CMS architecture, internal
-          tooling, and AI-assisted tools.
-        </p>
-        <p>
-          I've led teams of 5–7 engineers on full rebuilds of global,
-          multilingual sites, and I'm also the person the rest of the org
-          escalates hard debugging and architecture questions to.
-        </p>
+    {timelineEntry !== undefined && (
+      <LoadTimeline metrics={timelineEntry.data.metrics} />
+    )}
+
+    <PageSection id="work" title="Work">
+      <div class="grid gap-4 lg:grid-cols-6">
+        {featuredEntry !== undefined && (
+          <WorkCard class="lg:col-span-4" entry={featuredEntry} isFeatured />
+        )}
+        <div
+          class="flex min-h-60 flex-col justify-between gap-6 rounded-[1.125rem] border border-line bg-surface p-8 lg:col-span-2"
+        >
+          <p class="font-mono text-xs text-muted">CI build time</p>
+          <p>
+            <span
+              class="block text-7xl/[0.9] font-extrabold tracking-[-0.06em] text-accent sm:text-8xl/[0.9]"
+            >
+              −77%
+            </span>
+            <span class="mt-3 block text-soft">30+ minutes down to 7.</span>
+          </p>
+        </div>
+        {otherEntries.map((entry, position) => (
+          <WorkCard
+            class={OTHER_ENTRY_SPANS[position] ?? 'lg:col-span-6'}
+            entry={entry}
+          />
+        ))}
       </div>
     </PageSection>
 
-    <PageSection id="work" title="Selected work">
-      <ul class="flex flex-col gap-6">
-        {
-          entries.map((entry) => (
-            <li>
-              <WorkCard entry={entry} />
-            </li>
-          ))
-        }
-      </ul>
+    <PageSection id="about" title="About">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div class="prose text-lg/8">
+          <p>
+            I'm a Staff Engineer at Cro Metrics. I joined in 2021 as an
+            Experiment Engineer building client-side A/B tests, and the work
+            since has been full site rebuilds, CMS architecture, internal
+            tooling, and AI-assisted tools.
+          </p>
+          <p>
+            I've led teams of 5–7 engineers on full rebuilds of global,
+            multilingual sites, and I'm also the person the rest of the org
+            escalates hard debugging and architecture questions to.
+          </p>
+        </div>
+        <dl class="grid content-start gap-x-6 gap-y-5 sm:grid-cols-2">
+          {SKILL_GROUPS.map(({ label, skills }) => (
+            <div class="border-t border-line pt-3">
+              <dt class="font-mono text-xs tracking-wider text-muted uppercase">
+                {label}
+              </dt>
+              <dd class="mt-2 text-sm/6 text-soft">{skills.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </PageSection>
 
-    <PageSection id="skills" title="Skills">
-      <dl class="grid gap-y-5 sm:grid-cols-[9rem_1fr] sm:gap-x-6">
-        {
-          SKILL_GROUPS.map(({ label, skills }) => (
-            <>
-              <dt class="font-mono text-sm/7 text-muted">{label}</dt>
-              <dd class="-mt-4 sm:mt-0">{skills.join(', ')}</dd>
-            </>
-          ))
-        }
-      </dl>
+    <PageSection id="how" title="This site can't get slower.">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <p class="max-w-lg text-lg/relaxed text-soft">
+            Every pull request runs lint, type checks, a build, and Lighthouse
+            with mobile emulation. A score under 100 in any category fails the
+            job, and the site ships no client JavaScript. The before/after
+            toggle above is CSS.
+          </p>
+          <a
+            class="mt-5 inline-flex min-h-11 items-center font-mono text-sm text-accent underline-offset-4 hover:underline"
+            href={SITE.repositoryUrl}
+          >
+            read the source ↗
+          </a>
+        </div>
+        <div
+          class="overflow-hidden rounded-[0.875rem] border border-line bg-surface"
+        >
+          <div
+            aria-hidden="true"
+            class="flex gap-2 border-b border-line px-4.5 py-3.5"
+          >
+            <span class="size-2.5 rounded-full bg-line"></span>
+            <span class="size-2.5 rounded-full bg-line"></span>
+            <span class="size-2.5 rounded-full bg-line"></span>
+          </div>
+          <ol class="flex flex-col gap-2 p-5.5 font-mono text-sm">
+            {CI_STEPS.map(({ command, detail }) => (
+              <li class="flex flex-wrap gap-x-3">
+                <span aria-hidden="true" class="text-accent">
+                  ✓
+                </span>
+                <span class="text-ink">{command}</span>
+                <span class="text-muted">{detail}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
     </PageSection>
   </main>
 </BaseLayout>

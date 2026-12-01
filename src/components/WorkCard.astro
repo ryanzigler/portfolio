@@ -1,30 +1,70 @@
 ---
-import MetricList from "@/components/MetricList.astro";
-import { getWorkPath, type WorkEntry } from "@/lib/work";
+import { getWorkPath, type WorkEntry } from '@/lib/work';
 
 interface Props {
+  class?: string;
   entry: WorkEntry;
+  isFeatured?: boolean;
 }
 
-const { entry } = Astro.props;
-const { metrics, summary, title } = entry.data;
+const { class: className, entry, isFeatured = false } = Astro.props;
+const { metrics, order, role, summary, title } = entry.data;
+const number = String(order).padStart(2, '0');
+const highlights = metrics.slice(0, 3);
 ---
 
-<article class="group relative -mx-4 flex flex-col gap-4 rounded-lg p-4 transition-colors hover:bg-surface">
-  <h3 class="text-xl font-medium tracking-tight">
-    <a
-      class="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
-      href={getWorkPath(entry)}
+<article
+  class:list={[
+    'group relative flex flex-col gap-5 rounded-[1.125rem] p-8 transition-colors',
+    isFeatured
+      ? 'min-h-90 justify-between bg-accent text-canvas'
+      : 'border border-line bg-surface hover:border-muted',
+    className,
+  ]}
+>
+  <p class:list={['font-mono text-xs', !isFeatured && 'text-muted']}>
+    {number} · {role}
+  </p>
+  <div class="flex flex-col gap-3">
+    <h3
+      class:list={[
+        'font-bold tracking-tighter text-balance',
+        isFeatured ? 'text-4xl/tight sm:text-5xl/none' : 'text-3xl/tight',
+      ]}
     >
-      {title}
-      <span
-        aria-hidden="true"
-        class="ml-1 inline-block text-accent transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+      <a
+        class="after:absolute after:inset-0 after:rounded-[1.125rem] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
+        href={getWorkPath(entry)}
       >
-        →
-      </span>
-    </a>
-  </h3>
-  <p class="text-muted">{summary}</p>
-  <MetricList metrics={metrics} />
+        {title}{' '}
+        <span
+          aria-hidden="true"
+          class="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+        >
+          →
+        </span>
+      </a>
+    </h3>
+    <p
+      class:list={[
+        'max-w-xl text-lg/relaxed',
+        isFeatured ? 'text-canvas' : 'text-soft',
+      ]}
+    >
+      {summary}
+    </p>
+  </div>
+  {!isFeatured && (
+    <dl class="mt-auto flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-4 font-mono text-sm">
+      {highlights.map(({ after, label }) => (
+        <div class="flex gap-2">
+          <dt class="sr-only">{label}</dt>
+          <dd>{after}</dd>
+          <dd aria-hidden="true" class="text-muted">
+            {label.toLowerCase()}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )}
 </article>

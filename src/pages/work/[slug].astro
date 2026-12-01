@@ -1,7 +1,6 @@
 ---
 import { render } from 'astro:content';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
-import HomeLink from '@/components/HomeLink.astro';
 import MetricList from '@/components/MetricList.astro';
 import { SITE } from '@/data/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -22,7 +21,7 @@ export const getStaticPaths = (async () => {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { entry, nextEntry } = Astro.props;
-const { description, link, metrics, stack, summary, title } = entry.data;
+const { description, link, metrics, role, stack, summary, title } = entry.data;
 const { Content } = await render(entry);
 ---
 
@@ -33,75 +32,83 @@ const { Content } = await render(entry);
   ogType="article"
   title={`${title} · ${SITE.name}`}
 >
-  <HomeLink />
-
   <main id="main">
     <article>
-      <header class="pt-12 pb-10 sm:pt-20">
-        <p class="font-mono text-sm tracking-widest text-accent uppercase">
-          Selected work
-        </p>
+      <header class="py-12 sm:pt-20">
+        <a
+          class="inline-flex min-h-11 items-center gap-2 font-mono text-sm text-muted hover:text-ink"
+          href="/#work"
+        >
+          <span aria-hidden="true">←</span>
+          all work
+        </a>
+        <p class="mt-8 font-mono text-sm text-accent">{role}</p>
         <h1
-          class="mt-4 text-4xl font-semibold tracking-tighter text-balance sm:text-5xl"
+          class="mt-4 max-w-4xl text-5xl/none font-extrabold tracking-tighter text-balance sm:text-7xl/none"
         >
           {title}
         </h1>
-        <p class="mt-6 max-w-prose text-xl/8 text-muted">{summary}</p>
+        <p class="mt-8 max-w-2xl text-xl/normal text-soft sm:text-2xl/normal">
+          {summary}
+        </p>
       </header>
 
       <section
         aria-label="Results"
-        class="rounded-lg border border-line bg-surface p-6"
+        class="rounded-2xl border border-line bg-surface p-6 sm:p-8"
       >
         <MetricList metrics={metrics} />
       </section>
 
-      <div class="prose max-w-prose py-10 text-lg/8">
-        <Content />
-      </div>
-
-      <footer class="flex flex-col gap-6 border-t border-line pt-8">
-        <div>
-          <h2 class="font-mono text-sm tracking-widest text-muted uppercase">
-            Stack
-          </h2>
-          <ul class="mt-3 flex flex-wrap gap-2 font-mono text-sm">
-            {
-              stack.map((technology) => (
-                <li class="rounded border border-line px-2 py-1">
+      <div
+        class="grid gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-20"
+      >
+        <div class="prose max-w-prose text-lg/8">
+          <Content />
+        </div>
+        <aside class="flex flex-col gap-8 lg:border-l lg:border-line lg:pl-8">
+          <div>
+            <h2 class="font-mono text-xs tracking-wider text-muted uppercase">
+              Stack
+            </h2>
+            <ul class="mt-4 flex flex-wrap gap-2 font-mono text-sm">
+              {stack.map((technology) => (
+                <li class="rounded-md border border-line px-2 py-1 text-soft">
                   {technology}
                 </li>
-              ))
-            }
-          </ul>
-        </div>
-        {
-          link !== undefined && (
-            <p>
-              <a
-                class="inline-block py-2 text-accent underline underline-offset-4"
-                href={link.href}
-              >
-                {link.label}
-              </a>
-            </p>
-          )
-        }
-      </footer>
+              ))}
+            </ul>
+          </div>
+          {link !== undefined && (
+            <a
+              class="inline-flex min-h-11 items-center font-mono text-sm text-accent underline-offset-4 hover:underline"
+              href={link.href}
+            >
+              {link.label} ↗
+            </a>
+          )}
+        </aside>
+      </div>
     </article>
 
-    <nav aria-label="More work" class="mt-16 border-t border-line pt-8">
-      <a class="group block py-2" href={getWorkPath(nextEntry)}>
-        <span class="font-mono text-sm text-muted">Next</span>
-        <span class="mt-1 block text-xl font-medium tracking-tight">
-          {nextEntry.data.title}
+    <nav aria-label="More work">
+      <a
+        class="group block rounded-[1.125rem] border border-line bg-surface p-8 transition-colors hover:border-muted"
+        href={getWorkPath(nextEntry)}
+      >
+        <span class="font-mono text-xs text-muted">next case study</span>
+        <span
+          class="mt-3 block text-3xl font-bold tracking-tighter sm:text-4xl"
+        >
+          {nextEntry.data.title}{' '}
           <span
             aria-hidden="true"
-            class="ml-1 inline-block text-accent transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+            class="inline-block text-accent transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
           >
             →
           </span>
         </span>
+        <span class="mt-2 block text-soft">{nextEntry.data.summary}</span>
       </a>
     </nav>
   </main>

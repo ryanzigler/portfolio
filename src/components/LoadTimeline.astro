@@ -1,0 +1,96 @@
+---
+import { TIMELINE_AXIS_SECONDS, TIMELINE_ROWS } from '@/data/performance';
+import type { WorkEntry } from '@/lib/work';
+
+interface Props {
+  metrics: WorkEntry['data']['metrics'];
+}
+
+const { metrics } = Astro.props;
+
+const VIEWS = ['before', 'after'] as const;
+const DEFAULT_VIEW = 'after';
+const MIN_BAR_PERCENT = 0.6;
+
+const ticks = Array.from(
+  { length: TIMELINE_AXIS_SECONDS },
+  (_, second) => `${second}s`,
+);
+
+const toBarWidth = (seconds: number) =>
+  `${Math.max(MIN_BAR_PERCENT, (seconds / TIMELINE_AXIS_SECONDS) * 100)}%`;
+
+const comparedMetrics = metrics.filter((metric) => metric.before !== undefined);
+---
+
+<figure
+  class="timeline overflow-hidden rounded-2xl border border-line bg-surface"
+>
+  <div
+    class="flex flex-wrap items-center justify-between gap-4 border-b border-line px-6 py-4"
+  >
+    <figcaption class="font-mono text-sm text-muted">
+      Mobile load, global rebuild, measured with Lighthouse
+    </figcaption>
+    <fieldset
+      class="flex rounded-[0.625rem] border border-line bg-raised p-1 font-mono text-sm"
+    >
+      <legend class="sr-only">Show results from</legend>
+      {VIEWS.map((view) => (
+        <label class="timeline-segment inline-flex min-h-10 min-w-22 items-center justify-center rounded-[0.4375rem] px-3.5">
+          <input
+            checked={view === DEFAULT_VIEW}
+            class="sr-only"
+            name="timeline-view"
+            type="radio"
+            value={view}
+          />
+          {view}
+        </label>
+      ))}
+    </fieldset>
+  </div>
+
+  <div class="px-6 pt-7 pb-8">
+    <div aria-hidden="true" class="flex flex-col gap-4">
+      <div
+        class="ml-0 grid grid-cols-16 border-b border-line pb-2 font-mono text-[0.6875rem] text-muted sm:ml-56"
+      >
+        {ticks.map((tick, second) => (
+          <span class={second % 2 === 1 ? 'max-sm:invisible' : undefined}>
+            {tick}
+          </span>
+        ))}
+      </div>
+      {TIMELINE_ROWS.map(({ after, before, label }) => (
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+          <span class="font-mono text-xs text-soft sm:w-53 sm:flex-none">
+            {label}
+          </span>
+          <span class="relative h-5.5 sm:flex-1">
+            <span
+              class="timeline-bar absolute inset-y-0 left-0 rounded-sm"
+              style={`--after: ${toBarWidth(after)}; --before: ${toBarWidth(before)}`}
+            ></span>
+          </span>
+        </div>
+      ))}
+    </div>
+
+    <dl
+      class="mt-8 grid grid-cols-2 gap-x-10 gap-y-6 border-t border-line pt-6 sm:flex sm:flex-wrap"
+    >
+      {comparedMetrics.map(({ after, before, label }) => (
+        <div class="flex flex-col-reverse">
+          <dt class="font-mono text-xs tracking-wider text-muted uppercase">
+            {label}
+          </dt>
+          <dd class="timeline-value text-4xl font-bold tracking-tighter sm:text-5xl">
+            <span data-view="after">{after}</span>
+            <span data-view="before">{before}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</figure>

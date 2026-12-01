@@ -2,6 +2,7 @@
 title: Agent tooling and Caddie
 summary: A public plugin of skills, agents, and hooks for Claude Code, Codex, and OpenCode, plus Claude Code skills and hooks for an A/B-testing team and a published MCP server.
 description: Caddie, a public plugin of skills, agents, and hooks for Claude Code, Codex, and OpenCode, plus team skills and hooks and a published MCP server.
+role: Open source
 order: 4
 metrics:
   - label: Agent hosts supported

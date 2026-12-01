@@ -11,14 +11,17 @@
   --color-ink: var(--ink);
   --color-line: var(--line);
   --color-muted: var(--muted);
+  --color-raised: var(--raised);
+  --color-soft: var(--soft);
   --color-surface: var(--surface);
-  --font-mono: var(--font-geist-mono);
-  --font-sans: var(--font-geist);
+  --color-warn: var(--warn);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-sans: var(--font-inter-tight);
 }
 
 @layer base {
   :root {
-    color-scheme: light dark;
+    color-scheme: dark;
     scroll-padding-top: 2rem;
   }
 
@@ -35,13 +38,15 @@
   }
 
   ::selection {
-    background-color: var(--accent);
     color: var(--canvas);
+    background-color: var(--accent);
   }
 }
 
 @layer components {
   .prose {
+    color: var(--soft);
+
     & > * + * {
       margin-block-start: 1.25em;
     }
@@ -54,12 +59,70 @@
     }
 
     & code {
-      background-color: var(--surface);
+      padding: 0.1em 0.3em;
+      font-family: var(--font-jetbrains-mono);
+      font-size: 0.875em;
+      color: var(--ink);
+      background-color: var(--raised);
       border: 1px solid var(--line);
       border-radius: 0.25rem;
-      font-family: var(--font-geist-mono);
-      font-size: 0.875em;
-      padding: 0.1em 0.3em;
+    }
+  }
+
+  .timeline-segment {
+    color: var(--soft);
+    cursor: pointer;
+
+    &:has(:focus-visible) {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    &:has(:checked) {
+      color: var(--canvas);
+      background-color: var(--accent);
+    }
+
+    &:has([value="before"]:checked) {
+      background-color: var(--warn);
+    }
+  }
+
+  .timeline-bar {
+    width: var(--after);
+    background-color: var(--accent);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        width 400ms ease,
+        background-color 400ms ease;
+    }
+  }
+
+  .timeline-value {
+    color: var(--accent);
+  }
+
+  .timeline [data-view="before"] {
+    display: none;
+  }
+
+  .timeline:has([value="before"]:checked) {
+    & [data-view="before"] {
+      display: inline;
+    }
+
+    & [data-view="after"] {
+      display: none;
+    }
+
+    & .timeline-bar {
+      width: var(--before);
+      background-color: var(--warn);
+    }
+
+    & .timeline-value {
+      color: var(--warn);
     }
   }
 }

@@ -1,30 +1,17 @@
 export const THEME = {
-  dark: {
-    accent: '#6fd3ab',
-    canvas: '#10110e',
-    ink: '#edebe4',
-    line: '#2c2d27',
-    muted: '#a6a59b',
-    surface: '#191a16',
-  },
-  light: {
-    accent: '#0a6847',
-    canvas: '#faf9f5',
-    ink: '#1a1b16',
-    line: '#dedbd0',
-    muted: '#5a5950',
-    surface: '#f1efe7',
-  },
+  accent: '#c5f06a',
+  canvas: '#0b0c0a',
+  ink: '#f2f1ea',
+  line: '#2a2b25',
+  muted: '#a3a297',
+  raised: '#1c1d19',
+  soft: '#c8c7bc',
+  surface: '#121310',
+  warn: '#e8b04a',
 } as const;
 
-type ThemeTokens = (typeof THEME)[keyof typeof THEME];
+const THEME_DECLARATIONS = Object.entries(THEME)
+  .map(([name, value]) => `--${name}:${value}`)
+  .join(';');
 
-const toDeclarations = (tokens: ThemeTokens) =>
-  Object.entries(tokens)
-    .map(([name, value]) => `--${name}:${value}`)
-    .join(';');
-
-const LIGHT_RULE = `:root{${toDeclarations(THEME.light)}}`;
-const DARK_RULE = `:root{${toDeclarations(THEME.dark)}}`;
-
-export const THEME_CSS = `${LIGHT_RULE}@media (prefers-color-scheme:dark){${DARK_RULE}}`;
+export const THEME_CSS = `:root{${THEME_DECLARATIONS}}`;

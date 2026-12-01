@@ -1,16 +1,14 @@
 ---
-import Metric from "@/components/Metric.astro";
-import type { WorkEntry } from "@/lib/work";
+import Metric from '@/components/Metric.astro';
+import type { WorkEntry } from '@/lib/work';
 
 interface Props {
-  metrics: WorkEntry["data"]["metrics"];
+  metrics: WorkEntry['data']['metrics'];
 }
 
 const { metrics } = Astro.props;
 ---
 
-<dl class="grid grid-cols-2 gap-x-6 gap-y-4 font-mono text-sm">
-  {metrics.map((metric) => (
-    <Metric {...metric} />
-  ))}
+<dl class="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+  {metrics.map((metric) => <Metric {...metric} />)}
 </dl>

@@ -2,6 +2,7 @@
 title: Shared tooling monorepo
 summary: An internal Turborepo and pnpm monorepo with a compile engine, a CLI, a VS Code extension, lint plugins, and shared configs.
 description: An internal tooling monorepo of 13 TypeScript packages, versioned and published to GitHub Packages with Changesets.
+role: 'Architect and #2 contributor'
 order: 2
 metrics:
   - label: Packages

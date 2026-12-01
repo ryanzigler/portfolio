@@ -6,22 +6,20 @@ import { OG_IMAGE_SIZE } from '@/data/og';
 import { SITE } from '@/data/site';
 import { THEME } from '@/data/theme';
 
-const COLORS = THEME.dark;
-
 const FONT_FILES = [
   {
-    file: '@fontsource/geist/files/geist-latin-400-normal.woff',
-    name: 'Geist',
-    weight: 400,
+    file: '@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff',
+    name: 'Inter Tight',
+    weight: 500,
   },
   {
-    file: '@fontsource/geist/files/geist-latin-600-normal.woff',
-    name: 'Geist',
-    weight: 600,
+    file: '@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff',
+    name: 'Inter Tight',
+    weight: 800,
   },
   {
-    file: '@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff',
-    name: 'Geist Mono',
+    file: '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff',
+    name: 'JetBrains Mono',
     weight: 400,
   },
 ] as const;
@@ -62,11 +60,11 @@ const box = (
 const buildOgTree = ({ detail, eyebrow, title }: OgImageContent) =>
   box(
     {
-      backgroundColor: COLORS.canvas,
+      backgroundColor: THEME.canvas,
       boxSizing: 'border-box',
-      color: COLORS.ink,
+      color: THEME.ink,
       flexDirection: 'column',
-      fontFamily: 'Geist',
+      fontFamily: 'Inter Tight',
       height: '100%',
       justifyContent: 'space-between',
       padding: 80,
@@ -75,26 +73,27 @@ const buildOgTree = ({ detail, eyebrow, title }: OgImageContent) =>
     [
       box(
         {
-          color: COLORS.accent,
-          fontFamily: 'Geist Mono',
+          color: THEME.accent,
+          fontFamily: 'JetBrains Mono',
           fontSize: 28,
-          letterSpacing: 2,
-          textTransform: 'uppercase',
         },
         eyebrow,
       ),
       box({ flexDirection: 'column', gap: 28 }, [
         box(
-          { fontSize: 76, fontWeight: 600, letterSpacing: -2, lineHeight: 1.1 },
+          { fontSize: 84, fontWeight: 800, letterSpacing: -4, lineHeight: 1 },
           title,
         ),
-        box({ color: COLORS.muted, fontSize: 34, lineHeight: 1.4 }, detail),
+        box(
+          { color: THEME.soft, fontSize: 34, fontWeight: 500, lineHeight: 1.4 },
+          detail,
+        ),
       ]),
       box(
         {
-          borderTop: `2px solid ${COLORS.line}`,
-          color: COLORS.muted,
-          fontFamily: 'Geist Mono',
+          borderTop: `2px solid ${THEME.line}`,
+          color: THEME.muted,
+          fontFamily: 'JetBrains Mono',
           fontSize: 26,
           justifyContent: 'space-between',
           paddingTop: 28,
