@@ -2,31 +2,26 @@
 import { Font } from 'astro:assets';
 import SiteFooter from '@/components/SiteFooter.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
-import { OG_IMAGE_SIZE } from '@/data/og';
-import { SITE } from '@/data/site';
-import { THEME, THEME_CSS } from '@/data/theme';
+import { getSite } from '@/lib/content';
+import type { PageHeader } from '@/schemas/pages';
 import '@/styles/global.css';
 
-interface Props {
-  description: string;
+interface Props extends Pick<PageHeader, 'description' | 'title'> {
   isIndexable?: boolean;
-  ogImageAlt: string;
-  ogImageSlug: string;
   ogType?: 'article' | 'website';
-  title: string;
 }
 
 const {
   description,
   isIndexable = true,
-  ogImageAlt,
-  ogImageSlug,
   ogType = 'website',
   title,
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-const ogImageUrl = new URL(`/og/${ogImageSlug}.png`, Astro.site);
+const { name, role } = await getSite();
+const canonicalPath = Astro.url.pathname.replace(/(?:index)?\.html$/, '');
+const canonicalUrl = new URL(canonicalPath, Astro.site);
+const ogImageUrl = new URL('/og.png', Astro.site);
 ---
 
 <!doctype html>
@@ -42,27 +37,22 @@ const ogImageUrl = new URL(`/og/${ogImageSlug}.png`, Astro.site);
     <link href="/favicon.svg" rel="icon" type="image/svg+xml">
     <link href="/apple-touch-icon.png" rel="apple-touch-icon">
     <link href="/sitemap-index.xml" rel="sitemap">
-    <meta content={THEME.canvas} name="theme-color">
 
     {isIndexable && (
       <>
-        <meta content={SITE.name} property="og:site_name" />
+        <meta content={name} property="og:site_name" />
         <meta content={ogType} property="og:type" />
         <meta content={title} property="og:title" />
         <meta content={description} property="og:description" />
         <meta content={canonicalUrl} property="og:url" />
         <meta content={ogImageUrl} property="og:image" />
-        <meta content={String(OG_IMAGE_SIZE.width)} property="og:image:width" />
-        <meta
-          content={String(OG_IMAGE_SIZE.height)}
-          property="og:image:height"
-        />
-        <meta content={ogImageAlt} property="og:image:alt" />
+        <meta content="1200" property="og:image:width" />
+        <meta content="630" property="og:image:height" />
+        <meta content={`${name}, ${role}`} property="og:image:alt" />
         <meta content="summary_large_image" name="twitter:card" />
       </>
     )}
 
-    <style is:inline set:html={THEME_CSS}></style>
     <Font cssVariable="--font-inter-tight" preload />
     <Font cssVariable="--font-jetbrains-mono" />
     <slot name="head" />

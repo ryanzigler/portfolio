@@ -1,18 +1,19 @@
 ---
-interface Props {
-  after: string;
-  before?: string | undefined;
-  label: string;
-}
+import MetricTerm from '@/components/MetricTerm.astro';
+import type { Metric } from '@/schemas/metrics';
 
-const { after, before, label } = Astro.props;
+type Props = Metric;
+
+const { after, before, label, term } = Astro.props;
 ---
 
 <div class="flex flex-col-reverse gap-1">
-  <dt class="font-mono text-xs tracking-wider text-muted uppercase">{label}</dt>
+  <dt class="font-mono text-xs tracking-wider text-muted uppercase">
+    {term === undefined ? label : <MetricTerm label={label} term={term} />}
+  </dt>
   <dd class="flex flex-wrap items-baseline gap-x-2">
     <span class="text-2xl font-bold tracking-tight">{after}</span>
-    {before !== undefined && (
+    {before && (
       <span class="font-mono text-sm text-muted">
         <span class="sr-only">from</span>
         <s>{before}</s>

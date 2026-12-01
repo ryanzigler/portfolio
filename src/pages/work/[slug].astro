@@ -2,9 +2,13 @@
 import { render } from 'astro:content';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import MetricList from '@/components/MetricList.astro';
-import { SITE } from '@/data/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getWorkEntries, getWorkPath } from '@/lib/work';
+import { getSite } from '@/lib/content';
+import {
+  getWorkEntries,
+  getWorkPath,
+  getWorkTitleTransitionName,
+} from '@/lib/work';
 
 export const getStaticPaths = (async () => {
   const entries = await getWorkEntries();
@@ -13,27 +17,36 @@ export const getStaticPaths = (async () => {
     params: { slug: entry.id },
     props: {
       entry,
-      nextEntry: entries[(index + 1) % entries.length] ?? entry,
+      nextEntry: entries[(index + 1) % entries.length],
     },
   }));
 }) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { entry, nextEntry } = Astro.props;
-const { description, link, metrics, role, stack, summary, title } = entry.data;
+const {
+  entry,
+  entry: {
+    data: { description, link, metrics, role, stack, summary, title },
+  },
+  nextEntry,
+} = Astro.props;
+
 const { Content } = await render(entry);
+const { name } = await getSite();
 ---
 
 <BaseLayout
   description={description}
-  ogImageAlt={`${title}. ${summary}`}
-  ogImageSlug={entry.id}
   ogType="article"
-  title={`${title} · ${SITE.name}`}
+  title={`${title} · ${name}`}
 >
   <main id="main">
-    <article>
+    <article class="[view-timeline:--case-study_block]">
+      <div
+        aria-hidden="true"
+        class="fixed inset-x-0 top-0 z-20 hidden h-0.75 origin-left animate-reading-progress bg-accent [animation-range:contain] [animation-timeline:--case-study] supports-[animation-timeline:view()]:block"
+      />
       <header class="py-12 sm:pt-20">
         <a
           class="inline-flex min-h-11 items-center gap-2 font-mono text-sm text-muted hover:text-ink"
@@ -44,7 +57,8 @@ const { Content } = await render(entry);
         </a>
         <p class="mt-8 font-mono text-sm text-accent">{role}</p>
         <h1
-          class="mt-4 max-w-4xl text-5xl/none font-extrabold tracking-tighter text-balance sm:text-7xl/none"
+          class="mt-4 max-w-4xl text-5xl/none font-extrabold tracking-tighter text-balance [view-transition-class:work-title] sm:text-7xl/none"
+          style={`view-transition-name: ${getWorkTitleTransitionName(entry)}`}
         >
           {title}
         </h1>
@@ -93,12 +107,13 @@ const { Content } = await render(entry);
 
     <nav aria-label="More work">
       <a
-        class="group block rounded-[1.125rem] border border-line bg-surface p-8 transition-colors hover:border-muted"
+        class="group block rounded-3xl border border-line bg-surface p-8 transition-colors hover:border-muted"
         href={getWorkPath(nextEntry)}
       >
         <span class="font-mono text-xs text-muted">next case study</span>
         <span
-          class="mt-3 block text-3xl font-bold tracking-tighter sm:text-4xl"
+          class="mt-3 block text-3xl font-bold tracking-tighter [view-transition-class:work-title] sm:text-4xl"
+          style={`view-transition-name: ${getWorkTitleTransitionName(nextEntry)}`}
         >
           {nextEntry.data.title}{' '}
           <span

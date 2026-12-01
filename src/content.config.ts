@@ -1,26 +1,29 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { OG_TEXT_LIMITS } from '@/data/og';
+import { homePage, notFoundPage } from '@/schemas/pages';
+import { glossaryTerm, site, skillGroup } from '@/schemas/site';
+import { workEntry } from '@/schemas/work';
 
-const metric = z.object({
-  after: z.string(),
-  before: z.string().optional(),
-  label: z.string(),
-});
-
-const work = defineCollection({
-  loader: glob({ base: './src/content/work', pattern: '*.md' }),
-  schema: z.object({
-    description: z.string().max(160),
-    link: z.object({ href: z.url(), label: z.string() }).optional(),
-    metrics: z.array(metric).min(1).max(4),
-    order: z.number().int().positive(),
-    role: z.string().max(40),
-    stack: z.array(z.string()).min(1),
-    summary: z.string().max(OG_TEXT_LIMITS.summary),
-    title: z.string().max(OG_TEXT_LIMITS.title),
+export const collections = {
+  glossary: defineCollection({
+    loader: file('./src/content/glossary.yaml'),
+    schema: glossaryTerm,
   }),
-});
-
-export const collections = { work };
+  pages: defineCollection({
+    loader: glob({ base: './src/content/pages', pattern: '*.md' }),
+    schema: z.discriminatedUnion('layout', [homePage, notFoundPage]),
+  }),
+  site: defineCollection({
+    loader: file('./src/content/site.yaml'),
+    schema: site,
+  }),
+  skills: defineCollection({
+    loader: file('./src/content/skills.yaml'),
+    schema: skillGroup,
+  }),
+  work: defineCollection({
+    loader: glob({ base: './src/content/work', pattern: '*.md' }),
+    schema: workEntry,
+  }),
+};

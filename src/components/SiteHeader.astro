@@ -1,24 +1,21 @@
 ---
-import { CONTACT_EMAIL } from '@/data/site';
+import { getSite } from '@/lib/content';
 
-const NAV_LINKS = [
-  { href: '/#work', label: 'work' },
-  { href: '/#how', label: 'how' },
-] as const;
+const { contactLabel, email, handle, navigation } = await getSite();
 ---
 
 <header
-  class="flex flex-wrap items-center justify-between gap-4 py-6 font-mono text-sm"
+  class="flex flex-wrap items-center justify-between gap-4 py-6 font-mono text-sm [view-transition-name:site-header]"
 >
   <a
     class="inline-flex min-h-11 items-center text-ink hover:text-accent"
     href="/"
   >
-    ~/ryan-zigler
+    {handle}
   </a>
   <nav aria-label="Primary">
     <ul class="flex flex-wrap gap-2">
-      {NAV_LINKS.map(({ href, label }) => (
+      {navigation.map(({ href, label }) => (
         <li>
           <a
             class="inline-flex min-h-11 items-center px-3.5 text-muted hover:text-ink"
@@ -31,9 +28,9 @@ const NAV_LINKS = [
       <li>
         <a
           class="inline-flex min-h-11 items-center rounded-lg border border-line px-4 text-accent hover:border-accent"
-          href={`mailto:${CONTACT_EMAIL}`}
+          href={`mailto:${email}`}
         >
-          contact
+          {contactLabel}
         </a>
       </li>
     </ul>

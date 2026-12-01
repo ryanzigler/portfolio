@@ -1,10 +1,8 @@
 ---
-import { CONTACT_EMAIL, PROFILE_LINKS, SITE } from '@/data/site';
+import { getSite } from '@/lib/content';
 
-const FOOTER_LINKS = [
-  ...PROFILE_LINKS,
-  { href: SITE.repositoryUrl, label: 'Source' },
-] as const;
+const { email, profiles, repository } = await getSite();
+const footerLinks = [...profiles, repository];
 ---
 
 <footer class="mt-32 border-t border-line">
@@ -13,9 +11,9 @@ const FOOTER_LINKS = [
   >
     <a
       class="group text-4xl font-bold tracking-tighter text-ink sm:text-5xl"
-      href={`mailto:${CONTACT_EMAIL}`}
+      href={`mailto:${email}`}
     >
-      {CONTACT_EMAIL}{' '}
+      {email}{' '}
       <span
         aria-hidden="true"
         class="inline-block text-accent transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
@@ -24,7 +22,7 @@ const FOOTER_LINKS = [
       </span>
     </a>
     <ul class="flex flex-wrap gap-2 font-mono text-sm">
-      {FOOTER_LINKS.map(({ href, label }) => (
+      {footerLinks.map(({ href, label }) => (
         <li>
           <a
             class="inline-flex min-h-11 items-center px-3 text-soft lowercase underline-offset-4 hover:text-ink hover:underline"

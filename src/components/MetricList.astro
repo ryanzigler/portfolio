@@ -1,9 +1,9 @@
 ---
 import Metric from '@/components/Metric.astro';
-import type { WorkEntry } from '@/lib/work';
+import type { Metric as MetricData } from '@/schemas/metrics';
 
 interface Props {
-  metrics: WorkEntry['data']['metrics'];
+  metrics: MetricData[];
 }
 
 const { metrics } = Astro.props;

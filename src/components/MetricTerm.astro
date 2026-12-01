@@ -1,0 +1,33 @@
+---
+import { getGlossaryTerm } from '@/lib/content';
+import type { GlossaryReference, Metric } from '@/schemas/metrics';
+
+interface Props {
+  label: Metric['label'];
+  term: GlossaryReference;
+}
+
+const { label, term: reference } = Astro.props;
+const term = await getGlossaryTerm(reference.id);
+
+const slug = reference.id.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-');
+const popoverId = `metric-${slug}`;
+const anchorName = `--metric-${slug}`;
+---
+
+<button
+  class="cursor-help text-start [text-transform:inherit] underline decoration-dotted underline-offset-[0.3em] hover:text-ink"
+  popovertarget={popoverId}
+  style={`anchor-name: ${anchorName}`}
+  type="button"
+>
+  {label}
+</button>
+<span
+  class="w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-line bg-raised px-4 py-3 font-sans text-sm/normal tracking-normal text-soft normal-case shadow-[0_1rem_2.5rem_-1rem_oklch(0%_0_0/0.8)] supports-[position-area:top]:inset-auto supports-[position-area:top]:m-2 supports-[position-area:top]:[position-area:top_span-right] supports-[position-area:top]:[position-try-fallbacks:top_span-left,bottom_span-right,bottom_span-left,top_span-all,bottom_span-all] motion-safe:transition-[opacity,translate,overlay,display] motion-safe:transition-discrete motion-safe:duration-160 motion-safe:not-open:translate-y-1 motion-safe:not-open:opacity-0 motion-safe:starting:open:translate-y-1 motion-safe:starting:open:opacity-0"
+  id={popoverId}
+  popover
+  style={`position-anchor: ${anchorName}`}
+>
+  {term.name}: {term.definition}
+</span>

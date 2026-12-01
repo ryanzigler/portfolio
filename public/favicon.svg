@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Ryan Zigler</title>
+  <style>
+  rect {
+    fill: oklch(89.8% 0.168 124.6);
+  }
+  path {
+    fill: none;
+    stroke: oklch(15.2% 0.004 128.8);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  </style>
+  <rect width="32" height="32" rx="7" />
+  <path d="M10 10h12L10 22h12" />
+</svg>

@@ -6,16 +6,26 @@ role: Tech lead, teams of 5–7
 order: 1
 metrics:
   - label: Lighthouse Performance
+    term: Lighthouse Performance
     before: 22–31
     after: 97–98
   - label: LCP
-    before: 14.4s
-    after: 0.8s
+    term: LCP
+    unit: s
+    before: 14.4
+    after: 0.8
   - label: TBT
-    before: 2,100ms
-    after: 100ms
+    term: TBT
+    unit: ms
+    before: 2100
+    after: 100
   - label: CLS
+    term: CLS
     after: '0'
+highlight:
+  label: CI build time
+  value: −77%
+  detail: 30+ minutes down to 7.
 stack:
   - i18next
   - Smartling

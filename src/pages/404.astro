@@ -1,28 +1,26 @@
 ---
-import { SITE } from '@/data/site';
+import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getNotFoundPage } from '@/lib/content';
+
+const {
+  data: { description, eyebrow, headline, headlineAccent, title },
+  entry,
+} = await getNotFoundPage();
+
+const { Content } = await render(entry);
 ---
 
-<BaseLayout
-  description="This page doesn't exist."
-  isIndexable={false}
-  ogImageAlt={`${SITE.name}, ${SITE.role}`}
-  ogImageSlug="home"
-  title={`Page not found · ${SITE.name}`}
->
+<BaseLayout description={description} isIndexable={false} title={title}>
   <main class="py-24 sm:py-32" id="main">
-    <p class="font-mono text-sm text-warn">404 · not found</p>
+    <p class="font-mono text-sm text-warn">{eyebrow}</p>
     <h1
       class="mt-6 text-6xl/[0.9] font-extrabold tracking-tighter sm:text-8xl/[0.9]"
     >
-      Nothing{' '}<br><span class="text-accent">here.</span>
+      {headline}{' '}<br><span class="text-accent">{headlineAccent}</span>
     </h1>
-    <p class="mt-8 max-w-xl text-xl/normal text-soft">
-      There is nothing at this URL. The{' '}
-      <a class="text-accent underline underline-offset-4" href="/">
-        home page
-      </a>{' '}
-      has everything on the site.
-    </p>
+    <div class="prose mt-8 max-w-xl text-xl/normal">
+      <Content />
+    </div>
   </main>
 </BaseLayout>

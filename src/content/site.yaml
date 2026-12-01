@@ -1,0 +1,19 @@
+main:
+  name: Ryan Zigler
+  role: Staff Engineer
+  handle: ~/ryan-zigler
+  email: ryan@zigler.xyz
+  repository:
+    href: https://github.com/ryanzigler/portfolio
+    label: Source
+  profiles:
+    - href: https://github.com/ryanzigler
+      label: GitHub
+    - href: https://www.linkedin.com/in/ryanzigler
+      label: LinkedIn
+  navigation:
+    - href: /#work
+      label: work
+    - href: /#how
+      label: how
+  contactLabel: contact

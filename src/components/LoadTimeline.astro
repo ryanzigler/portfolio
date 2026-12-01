@@ -1,60 +1,74 @@
 ---
-import { TIMELINE_AXIS_SECONDS, TIMELINE_ROWS } from '@/data/performance';
-import type { WorkEntry } from '@/lib/work';
+import MetricTerm from '@/components/MetricTerm.astro';
+import Toggle from '@/components/ui/Toggle.astro';
+import { getGlossaryTerm } from '@/lib/content';
+import { isDurationMetric, type Metric } from '@/schemas/metrics';
+import type { Timeline } from '@/schemas/pages';
 
 interface Props {
-  metrics: WorkEntry['data']['metrics'];
+  metrics: Metric[];
+  timeline: Timeline;
 }
 
-const { metrics } = Astro.props;
+const {
+  metrics,
+  timeline: { caption },
+} = Astro.props;
 
-const VIEWS = ['before', 'after'] as const;
-const DEFAULT_VIEW = 'after';
-const MIN_BAR_PERCENT = 0.6;
-
-const ticks = Array.from(
-  { length: TIMELINE_AXIS_SECONDS },
-  (_, second) => `${second}s`,
+const durations = metrics.flatMap((metric) =>
+  isDurationMetric(metric) && metric.seconds.before !== undefined
+    ? [
+        {
+          after: metric.seconds.after,
+          before: metric.seconds.before,
+          label: metric.label,
+          term: metric.term,
+        },
+      ]
+    : [],
 );
 
+const rows = await Promise.all(
+  durations.map(async ({ after, before, label, term }) => ({
+    after,
+    before,
+    label: term === undefined ? label : (await getGlossaryTerm(term.id)).name,
+  })),
+);
+
+const axisSeconds =
+  Math.ceil(Math.max(...rows.map(({ before }) => before))) + 1;
+
+const ticks = Array.from({ length: axisSeconds }, (_, second) => `${second}s`);
+
 const toBarWidth = (seconds: number) =>
-  `${Math.max(MIN_BAR_PERCENT, (seconds / TIMELINE_AXIS_SECONDS) * 100)}%`;
+  `${Math.max(0.6, (seconds / axisSeconds) * 100)}%`;
 
 const comparedMetrics = metrics.filter((metric) => metric.before !== undefined);
 ---
 
 <figure
-  class="timeline overflow-hidden rounded-2xl border border-line bg-surface"
+  class="overflow-hidden rounded-2xl border border-line bg-surface [timeline-trigger:--timeline-bars_view()_entry_50%_exit_0%]"
+  data-timeline
 >
   <div
     class="flex flex-wrap items-center justify-between gap-4 border-b border-line px-6 py-4"
   >
-    <figcaption class="font-mono text-sm text-muted">
-      Mobile load, global rebuild, measured with Lighthouse
-    </figcaption>
+    <figcaption class="font-mono text-sm text-muted">{caption}</figcaption>
     <fieldset
-      class="flex rounded-[0.625rem] border border-line bg-raised p-1 font-mono text-sm"
+      class="flex rounded-xl border border-line bg-raised p-1 font-mono text-sm"
     >
       <legend class="sr-only">Show results from</legend>
-      {VIEWS.map((view) => (
-        <label class="timeline-segment inline-flex min-h-10 min-w-22 items-center justify-center rounded-[0.4375rem] px-3.5">
-          <input
-            checked={view === DEFAULT_VIEW}
-            class="sr-only"
-            name="timeline-view"
-            type="radio"
-            value={view}
-          />
-          {view}
-        </label>
-      ))}
+      <Toggle view="before" />
+      <Toggle view="after" />
     </fieldset>
   </div>
 
   <div class="px-6 pt-7 pb-8">
     <div aria-hidden="true" class="flex flex-col gap-4">
       <div
-        class="ml-0 grid grid-cols-16 border-b border-line pb-2 font-mono text-[0.6875rem] text-muted sm:ml-56"
+        class="ml-0 grid grid-cols-(--timeline-columns) border-b border-line pb-2 font-mono text-tiny text-muted sm:ml-56"
+        style={`--timeline-columns: repeat(${axisSeconds}, minmax(0, 1fr))`}
       >
         {ticks.map((tick, second) => (
           <span class={second % 2 === 1 ? 'max-sm:invisible' : undefined}>
@@ -62,14 +76,14 @@ const comparedMetrics = metrics.filter((metric) => metric.before !== undefined);
           </span>
         ))}
       </div>
-      {TIMELINE_ROWS.map(({ after, before, label }) => (
+      {rows.map(({ after, before, label }) => (
         <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
           <span class="font-mono text-xs text-soft sm:w-53 sm:flex-none">
             {label}
           </span>
-          <span class="relative h-5.5 sm:flex-1">
+          <span class="relative h-5.5 origin-left motion-safe:animate-grow-bar motion-safe:[animation-trigger:--timeline-bars_play-once] sm:flex-1">
             <span
-              class="timeline-bar absolute inset-y-0 left-0 rounded-sm"
+              class="absolute inset-y-0 left-0 w-(--after) rounded-sm bg-accent motion-safe:transition-[width,background-color] motion-safe:duration-400 timeline-before:w-(--before) timeline-before:bg-warn"
               style={`--after: ${toBarWidth(after)}; --before: ${toBarWidth(before)}`}
             ></span>
           </span>
@@ -80,14 +94,18 @@ const comparedMetrics = metrics.filter((metric) => metric.before !== undefined);
     <dl
       class="mt-8 grid grid-cols-2 gap-x-10 gap-y-6 border-t border-line pt-6 sm:flex sm:flex-wrap"
     >
-      {comparedMetrics.map(({ after, before, label }) => (
+      {comparedMetrics.map(({ after, before, label, term }) => (
         <div class="flex flex-col-reverse">
           <dt class="font-mono text-xs tracking-wider text-muted uppercase">
-            {label}
+            {term === undefined ? (
+              label
+            ) : (
+              <MetricTerm label={label} term={term} />
+            )}
           </dt>
-          <dd class="timeline-value text-4xl font-bold tracking-tighter sm:text-5xl">
-            <span data-view="after">{after}</span>
-            <span data-view="before">{before}</span>
+          <dd class="text-4xl font-bold tracking-tighter text-accent sm:text-5xl timeline-before:text-warn">
+            <span class="timeline-before:hidden">{after}</span>
+            <span class="hidden timeline-before:inline">{before}</span>
           </dd>
         </div>
       ))}

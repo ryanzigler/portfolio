@@ -1,24 +1,37 @@
 ---
-import { getWorkPath, type WorkEntry } from '@/lib/work';
+import type { HTMLAttributes } from 'astro/types';
+import {
+  getWorkPath,
+  getWorkTitleTransitionName,
+  type WorkEntry,
+} from '@/lib/work';
 
-interface Props {
-  class?: string;
+interface Props extends HTMLAttributes<'article'> {
   entry: WorkEntry;
   isFeatured?: boolean;
 }
 
-const { class: className, entry, isFeatured = false } = Astro.props;
-const { metrics, order, role, summary, title } = entry.data;
+const {
+  class: className,
+  entry,
+  entry: {
+    data: { metrics, order, role, summary, title },
+  },
+  isFeatured = false,
+} = Astro.props;
+
 const number = String(order).padStart(2, '0');
 const highlights = metrics.slice(0, 3);
+const titleTransitionName = getWorkTitleTransitionName(entry);
+const transitionName = `view-transition-name: ${titleTransitionName}`;
 ---
 
 <article
   class:list={[
-    'group relative flex flex-col gap-5 rounded-[1.125rem] p-8 transition-colors',
+    'group relative flex flex-col gap-5 rounded-3xl p-8',
     isFeatured
-      ? 'min-h-90 justify-between bg-accent text-canvas'
-      : 'border border-line bg-surface hover:border-muted',
+      ? 'featured-card min-h-90 justify-between text-canvas'
+      : 'border border-line bg-surface transition-colors hover:border-muted',
     className,
   ]}
 >
@@ -28,12 +41,13 @@ const highlights = metrics.slice(0, 3);
   <div class="flex flex-col gap-3">
     <h3
       class:list={[
-        'font-bold tracking-tighter text-balance',
+        'font-bold tracking-tighter text-balance [view-transition-class:work-title]',
         isFeatured ? 'text-4xl/tight sm:text-5xl/none' : 'text-3xl/tight',
+        transitionName,
       ]}
     >
       <a
-        class="after:absolute after:inset-0 after:rounded-[1.125rem] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
+        class="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
         href={getWorkPath(entry)}
       >
         {title}{' '}
