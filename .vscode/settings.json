@@ -1,15 +1,5 @@
 {
   /**
-   * Use Prettier as the default formatter for Astro files
-   */
-  "[astro]": {
-    "editor.codeActionsOnSave": {
-      "source.fixAll": "never",
-      "source.organizeImports": "never"
-    },
-    "editor.defaultFormatter": "astro-build.astro-vscode"
-  },
-  /**
    * Enable content intellisense for Astro
    */
   "astro.content-intellisense": true,
