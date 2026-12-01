@@ -2,6 +2,7 @@
 title: AI time tracker
 summary: A desktop app that captures activity and uses LLM classification to map work to billable projects.
 description: A Tauri desktop app that captures activity and uses LLM classification to map work to billable projects with 70%+ accuracy.
+role: Designed and built
 order: 3
 metrics:
   - label: Manual time entry

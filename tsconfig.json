@@ -3,6 +3,7 @@
   "include": [".astro/types.d.ts", "**/*", ".vscode/settings.json"],
   "exclude": ["dist"],
   "compilerOptions": {
+    "noUncheckedIndexedAccess": false,
     "paths": {
       "@/*": ["./src/*"]
     }

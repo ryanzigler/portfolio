@@ -1,26 +1,37 @@
 ---
-import { CONTACT_LINKS, SITE } from "@/data/site";
+import { getSite } from '@/lib/content';
+
+const { email, profiles, repository } = await getSite();
+const footerLinks = [...profiles, repository];
 ---
 
-<footer class="mt-24 flex flex-col gap-4 border-t border-line py-10 font-mono text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-  <ul class="flex flex-wrap gap-x-6">
-    {CONTACT_LINKS.map(({ href, label }) => (
-      <li>
-        <a
-          class="inline-block py-2 underline underline-offset-4 hover:text-ink"
-          href={href}
-        >
-          {label}
-        </a>
-      </li>
-    ))}
-  </ul>
-  <p class="flex flex-wrap items-baseline gap-x-2">
+<footer class="mt-32 border-t border-line">
+  <div
+    class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-12 sm:px-8"
+  >
     <a
-      class="inline-block py-2 underline underline-offset-4 hover:text-ink"
-      href={SITE.repositoryUrl}
+      class="group text-4xl font-bold tracking-tighter text-ink sm:text-5xl"
+      href={`mailto:${email}`}
     >
-      View source
+      {email}{' '}
+      <span
+        aria-hidden="true"
+        class="inline-block text-accent transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+      >
+        →
+      </span>
     </a>
-  </p>
+    <ul class="flex flex-wrap gap-2 font-mono text-sm">
+      {footerLinks.map(({ href, label }) => (
+        <li>
+          <a
+            class="inline-flex min-h-11 items-center px-3 text-soft lowercase underline-offset-4 hover:text-ink hover:underline"
+            href={href}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
 </footer>

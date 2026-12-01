@@ -1,0 +1,114 @@
+---
+import MetricTerm from '@/components/MetricTerm.astro';
+import Toggle from '@/components/ui/Toggle.astro';
+import { getGlossaryTerm } from '@/lib/content';
+import { isDurationMetric, type Metric } from '@/schemas/metrics';
+import type { Timeline } from '@/schemas/pages';
+
+interface Props {
+  metrics: Metric[];
+  timeline: Timeline;
+}
+
+const {
+  metrics,
+  timeline: { caption },
+} = Astro.props;
+
+const durations = metrics.flatMap((metric) =>
+  isDurationMetric(metric) && metric.seconds.before !== undefined
+    ? [
+        {
+          after: metric.seconds.after,
+          before: metric.seconds.before,
+          label: metric.label,
+          term: metric.term,
+        },
+      ]
+    : [],
+);
+
+const rows = await Promise.all(
+  durations.map(async ({ after, before, label, term }) => ({
+    after,
+    before,
+    label: term === undefined ? label : (await getGlossaryTerm(term.id)).name,
+  })),
+);
+
+const axisSeconds =
+  Math.ceil(Math.max(...rows.map(({ before }) => before))) + 1;
+
+const ticks = Array.from({ length: axisSeconds }, (_, second) => `${second}s`);
+
+const toBarWidth = (seconds: number) =>
+  `${Math.max(0.6, (seconds / axisSeconds) * 100)}%`;
+
+const comparedMetrics = metrics.filter((metric) => metric.before !== undefined);
+---
+
+<figure
+  class="overflow-hidden rounded-2xl border border-line bg-surface [timeline-trigger:--timeline-bars_view()_entry_50%_exit_0%]"
+  data-timeline
+>
+  <div
+    class="flex flex-wrap items-center justify-between gap-4 border-b border-line px-6 py-4"
+  >
+    <figcaption class="font-mono text-sm text-muted">{caption}</figcaption>
+    <fieldset
+      class="flex rounded-xl border border-line bg-raised p-1 font-mono text-sm"
+    >
+      <legend class="sr-only">Show results from</legend>
+      <Toggle view="before" />
+      <Toggle view="after" />
+    </fieldset>
+  </div>
+
+  <div class="px-6 pt-7 pb-8">
+    <div aria-hidden="true" class="flex flex-col gap-4">
+      <div
+        class="ml-0 grid grid-cols-(--timeline-columns) border-b border-line pb-2 font-mono text-tiny text-muted sm:ml-56"
+        style={`--timeline-columns: repeat(${axisSeconds}, minmax(0, 1fr))`}
+      >
+        {ticks.map((tick, second) => (
+          <span class={second % 2 === 1 ? 'max-sm:invisible' : undefined}>
+            {tick}
+          </span>
+        ))}
+      </div>
+      {rows.map(({ after, before, label }) => (
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+          <span class="font-mono text-xs text-soft sm:w-53 sm:flex-none">
+            {label}
+          </span>
+          <span class="relative h-5.5 origin-left motion-safe:animate-grow-bar motion-safe:[animation-trigger:--timeline-bars_play-once] sm:flex-1">
+            <span
+              class="absolute inset-y-0 left-0 w-(--after) rounded-sm bg-accent motion-safe:transition-[width,background-color] motion-safe:duration-400 timeline-before:w-(--before) timeline-before:bg-warn"
+              style={`--after: ${toBarWidth(after)}; --before: ${toBarWidth(before)}`}
+            ></span>
+          </span>
+        </div>
+      ))}
+    </div>
+
+    <dl
+      class="mt-8 grid grid-cols-2 gap-x-10 gap-y-6 border-t border-line pt-6 sm:flex sm:flex-wrap"
+    >
+      {comparedMetrics.map(({ after, before, label, term }) => (
+        <div class="flex flex-col-reverse">
+          <dt class="font-mono text-xs tracking-wider text-muted uppercase">
+            {term === undefined ? (
+              label
+            ) : (
+              <MetricTerm label={label} term={term} />
+            )}
+          </dt>
+          <dd class="text-4xl font-bold tracking-tighter text-accent sm:text-5xl timeline-before:text-warn">
+            <span class="timeline-before:hidden">{after}</span>
+            <span class="hidden timeline-before:inline">{before}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</figure>

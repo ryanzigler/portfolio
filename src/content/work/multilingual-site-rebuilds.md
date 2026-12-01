@@ -2,19 +2,30 @@
 title: Multilingual site rebuilds and performance
 summary: Led teams of 5–7 engineers on full rebuilds of global sites spanning 4,000+ pages and 7–11 locales.
 description: Full rebuilds of global, multilingual websites that took Lighthouse Performance from 22–31 to 97–98 and LCP from 14.4s to 0.8s.
+role: Tech lead, teams of 5–7
 order: 1
 metrics:
   - label: Lighthouse Performance
+    term: Lighthouse Performance
     before: 22–31
     after: 97–98
   - label: LCP
-    before: 14.4s
-    after: 0.8s
+    term: LCP
+    unit: s
+    before: 14.4
+    after: 0.8
   - label: TBT
-    before: 2,100ms
-    after: 100ms
+    term: TBT
+    unit: ms
+    before: 2100
+    after: 100
   - label: CLS
+    term: CLS
     after: '0'
+highlight:
+  label: CI build time
+  value: −77%
+  detail: 30+ minutes down to 7.
 stack:
   - i18next
   - Smartling

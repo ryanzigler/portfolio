@@ -1,0 +1,24 @@
+---
+interface Props {
+  view: 'before' | 'after';
+}
+
+const { view } = Astro.props;
+---
+
+<label
+  class:list={[
+    'inline-flex min-h-10 min-w-22 cursor-pointer items-center justify-center rounded-lg px-3.5 text-soft',
+    'has-checked:text-canvas has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent',
+    view === 'before' ? 'has-checked:bg-warn' : 'has-checked:bg-accent',
+  ]}
+>
+  <input
+    checked={view === 'after'}
+    class="sr-only"
+    name="timeline-view"
+    type="radio"
+    value={view}
+  >
+  {view}
+</label>

@@ -1,0 +1,29 @@
+- id: languages
+  order: 1
+  label: Languages
+  skills: [TypeScript, JavaScript, HTML, CSS]
+- id: frontend
+  order: 2
+  label: Frontend
+  skills:
+    [React, Astro, Next.js, Tailwind CSS, SSR, Static generation, Hydration]
+- id: backend
+  order: 3
+  label: Backend and APIs
+  skills: [Node.js, Hono, Express, PostgreSQL, BigQuery, REST, GraphQL]
+- id: tooling
+  order: 4
+  label: Tooling
+  skills: [Vite, esbuild, Rollup, pnpm, Vitest, Playwright]
+- id: ai
+  order: 5
+  label: AI
+  skills: [Anthropic API, MCP servers, Claude Code skills and hooks]
+- id: cms
+  order: 6
+  label: CMS
+  skills: [Contentful, Sanity, Strapi]
+- id: platforms
+  order: 7
+  label: Platforms
+  skills: [Cloudflare, Vercel, AWS, Docker, Sentry, PostHog]

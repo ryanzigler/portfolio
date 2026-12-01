@@ -1,0 +1,38 @@
+---
+import { getSite } from '@/lib/content';
+
+const { contactLabel, email, handle, navigation } = await getSite();
+---
+
+<header
+  class="flex flex-wrap items-center justify-between gap-4 py-6 font-mono text-sm [view-transition-name:site-header]"
+>
+  <a
+    class="inline-flex min-h-11 items-center text-ink hover:text-accent"
+    href="/"
+  >
+    {handle}
+  </a>
+  <nav aria-label="Primary">
+    <ul class="flex flex-wrap gap-2">
+      {navigation.map(({ href, label }) => (
+        <li>
+          <a
+            class="inline-flex min-h-11 items-center px-3.5 text-muted hover:text-ink"
+            href={href}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a
+          class="inline-flex min-h-11 items-center rounded-lg border border-line px-4 text-accent hover:border-accent"
+          href={`mailto:${email}`}
+        >
+          {contactLabel}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>

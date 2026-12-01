@@ -1,105 +1,158 @@
 ---
+import { render } from 'astro:content';
+import LoadTimeline from '@/components/LoadTimeline.astro';
 import PageSection from '@/components/PageSection.astro';
 import WorkCard from '@/components/WorkCard.astro';
-import { HOME_OG_SLUG } from '@/data/og';
-import { CONTACT_LINKS, PROFILE_URLS, SITE } from '@/data/site';
-import { SKILL_GROUPS } from '@/data/skills';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getWorkEntries } from '@/lib/work';
+import { getHomePage, getSite, getSkillGroups } from '@/lib/content';
+import { getFeaturedWork, getWorkEntries } from '@/lib/work';
 
-const entries = await getWorkEntries();
+const {
+  data: {
+    about,
+    description,
+    eyebrow,
+    featured,
+    headline,
+    headlineAccent,
+    how,
+    lede,
+    timeline,
+    title,
+    work,
+  },
+  entry: pageEntry,
+} = await getHomePage();
+
+const { Content: About } = await render(pageEntry);
+const { name, role, profiles, repository } = await getSite();
+const skillGroups = await getSkillGroups();
+const { entry: featuredEntry, highlight } = await getFeaturedWork(featured.id);
+
+const otherEntries = (await getWorkEntries()).filter(
+  ({ id }) => id !== featuredEntry.id,
+);
+
+const OTHER_ENTRY_SPANS = ['lg:col-span-3', 'lg:col-span-3', 'lg:col-span-6'];
 
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  jobTitle: SITE.role,
-  name: SITE.name,
-  sameAs: PROFILE_URLS,
+  jobTitle: role,
+  name: name,
+  sameAs: profiles.map(({ href }) => href),
   url: Astro.site,
 };
 ---
 
-<BaseLayout
-  description={SITE.description}
-  ogImageAlt={`${SITE.name}, ${SITE.role}. ${SITE.statement}`}
-  ogImageSlug={HOME_OG_SLUG}
-  title={`${SITE.name} · ${SITE.role}`}
->
+<BaseLayout description={description} title={title}>
   <script
     is:inline
     set:html={JSON.stringify(personSchema)}
     slot="head"
     type="application/ld+json"
   />
-
   <main id="main">
-    <div class="pt-20 pb-16 sm:pt-32 sm:pb-24">
-    <h1 class="text-5xl font-semibold tracking-tighter sm:text-7xl">
-      {SITE.name}
-    </h1>
-    <p class="mt-4 font-mono text-sm tracking-widest text-accent uppercase">
-      {SITE.role}
-    </p>
-    <p class="mt-8 max-w-xl text-2xl/9 text-balance text-muted sm:text-3xl/10">
-      {SITE.statement}
-    </p>
-    <nav aria-label="Contact" class="mt-8">
-      <ul class="flex flex-wrap gap-x-6 font-mono text-sm">
-        {
-          CONTACT_LINKS.map(({ href, label }) => (
-            <li>
-              <a
-                class="inline-block py-2 underline decoration-muted decoration-1 underline-offset-4 hover:decoration-accent"
-                href={href}
-              >
-                {label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-    </div>
+    <section class="py-16 sm:pt-24">
+      <p class="font-mono text-sm text-muted">
+        {eyebrow}
+      </p>
+      <h1
+        class="mt-6 text-[clamp(3.5rem,10vw,9.25rem)]/[0.9] font-extrabold tracking-[-0.055em]"
+      >
+        {headline}{' '}<br><span class="text-accent">{headlineAccent}</span>
+      </h1>
+      <p class="mt-9 max-w-2xl text-xl/normal text-soft sm:text-2xl/normal">
+        {lede}
+      </p>
+    </section>
 
-    <PageSection id="about" title="About">
-      <div class="prose max-w-prose text-lg/8">
-        <p>
-          I'm a Staff Engineer at Cro Metrics. I joined in 2021 as an
-          Experiment Engineer building client-side A/B tests, and the work
-          since has been full site rebuilds, CMS architecture, internal
-          tooling, and AI-assisted tools.
-        </p>
-        <p>
-          I've led teams of 5–7 engineers on full rebuilds of global,
-          multilingual sites, and I'm also the person the rest of the org
-          escalates hard debugging and architecture questions to.
-        </p>
+    <LoadTimeline metrics={featuredEntry.data.metrics} timeline={timeline} />
+
+    <PageSection id="work" title={work.title}>
+      <div class="grid gap-4 lg:grid-cols-6">
+        <WorkCard class="lg:col-span-4" entry={featuredEntry} isFeatured />
+        <div
+          class="flex min-h-60 flex-col justify-between gap-6 rounded-3xl border border-line bg-surface p-8 lg:col-span-2"
+        >
+          <p class="font-mono text-xs text-muted">{highlight.label}</p>
+          <p>
+            <span
+              class="block text-7xl/[0.9] font-extrabold tracking-[-0.06em] text-accent sm:text-8xl/[0.9]"
+            >
+              {highlight.value}
+            </span>
+            <span class="mt-3 block text-soft">{highlight.detail}</span>
+          </p>
+        </div>
+        {otherEntries.map((entry, position) => (
+          <WorkCard
+            class={OTHER_ENTRY_SPANS[position] ?? 'lg:col-span-6'}
+            entry={entry}
+          />
+        ))}
       </div>
     </PageSection>
 
-    <PageSection id="work" title="Selected work">
-      <ul class="flex flex-col gap-6">
-        {
-          entries.map((entry) => (
-            <li>
-              <WorkCard entry={entry} />
-            </li>
-          ))
-        }
-      </ul>
+    <PageSection id="about" title={about.title}>
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div class="prose text-lg/8">
+          <About />
+        </div>
+        <dl class="grid content-start gap-x-6 gap-y-5 sm:grid-cols-2">
+          {skillGroups.map(({ label, skills }) => (
+            <div class="border-t border-line pt-3">
+              <dt class="font-mono text-xs tracking-wider text-muted uppercase">
+                {label}
+              </dt>
+              <dd class="mt-2 text-sm/6 text-soft">{skills.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </PageSection>
 
-    <PageSection id="skills" title="Skills">
-      <dl class="grid gap-y-5 sm:grid-cols-[9rem_1fr] sm:gap-x-6">
-        {
-          SKILL_GROUPS.map(({ label, skills }) => (
-            <>
-              <dt class="font-mono text-sm/7 text-muted">{label}</dt>
-              <dd class="-mt-4 sm:mt-0">{skills.join(', ')}</dd>
-            </>
-          ))
-        }
-      </dl>
+    <PageSection id="how" title={how.title}>
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <p class="max-w-lg text-lg/relaxed text-soft">{how.intro}</p>
+          <dl class="mt-6 flex max-w-lg flex-col gap-3 text-sm/6">
+            {how.techniques.map(({ effect, technique }) => (
+              <div class="border-t border-line pt-3">
+                <dt class="text-ink">{effect}</dt>
+                <dd class="font-mono text-muted">{technique}</dd>
+              </div>
+            ))}
+          </dl>
+          <a
+            class="mt-5 inline-flex min-h-11 items-center font-mono text-sm text-accent underline-offset-4 hover:underline"
+            href={repository.href}
+          >
+            {how.sourceLabel}
+          </a>
+        </div>
+        <div class="overflow-hidden rounded-2xl border border-line bg-surface">
+          <div
+            aria-hidden="true"
+            class="flex gap-2 border-b border-line px-4.5 py-3.5"
+          >
+            <span class="size-2.5 rounded-full bg-line"></span>
+            <span class="size-2.5 rounded-full bg-line"></span>
+            <span class="size-2.5 rounded-full bg-line"></span>
+          </div>
+          <ol class="flex flex-col gap-2 p-5.5 font-mono text-sm">
+            {how.ciSteps.map(({ command, detail }) => (
+              <li class="flex flex-wrap gap-x-3">
+                <span aria-hidden="true" class="text-accent">
+                  ✓
+                </span>
+                <span class="text-ink">{command}</span>
+                <span class="text-muted">{detail}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
     </PageSection>
   </main>
 </BaseLayout>

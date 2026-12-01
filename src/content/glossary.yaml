@@ -1,0 +1,12 @@
+CLS:
+  name: Cumulative Layout Shift
+  definition: how much the page jumps around while it loads. Good is under 0.1.
+LCP:
+  name: Largest Contentful Paint
+  definition: how long until the biggest thing on screen, usually the hero image or headline, finishes rendering. Good is under 2.5s.
+Lighthouse Performance:
+  name: Lighthouse Performance
+  definition: Google's 0 to 100 lab score for page speed, measured on an emulated mid-range phone and weighted mostly by TBT, LCP and CLS.
+TBT:
+  name: Total Blocking Time
+  definition: how long the main thread is too busy running JavaScript to respond to input while the page loads. Good is under 200ms.

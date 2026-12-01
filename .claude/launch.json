@@ -1,0 +1,11 @@
+{
+  "configurations": [
+    {
+      "name": "preview",
+      "port": 4321,
+      "runtimeArgs": ["preview", "--port", "4321"],
+      "runtimeExecutable": "pnpm"
+    }
+  ],
+  "version": "0.0.1"
+}
