@@ -1,4 +1,7 @@
 {
+  "[json]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
   /**
    * Enable content intellisense for Astro
    */

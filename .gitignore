@@ -1,8 +1,33 @@
-node_modules
+# AI
+.claude/*.local.json
+
+# Build output
 dist
 .astro
+.cache
 .wrangler
 .lighthouseci
-.DS_Store
+
+# Dependencies
+node_modules/
+
+# Editor directories and files
+.vscode/*
+!.vscode/settings.json
+
+# Environment variables
 .env
 .env.*
+
+# Logs
+pnpm-debug.log*
+
+# macOS-specific files
+.DS_Store
+
+# Temp files
+*.log
+*.cache
+*.diff
+*.patch
+*.tmp
