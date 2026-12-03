@@ -14,15 +14,7 @@ export const getFeaturedWork = async (id: string) => {
     throw new Error(`src/content/work/${id}.md is missing`);
   }
 
-  const { highlight } = entry.data;
-
-  if (highlight === undefined) {
-    throw new Error(
-      `src/content/work/${id}.md needs a highlight to be featured`,
-    );
-  }
-
-  return { entry, highlight };
+  return entry;
 };
 
 export const getWorkPath = (entry: WorkEntry) => `/work/${entry.id}`;
