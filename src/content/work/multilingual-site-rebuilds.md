@@ -1,7 +1,7 @@
 ---
 title: Multilingual site rebuilds
-summary: Led teams of 5–7 engineers on three rebuilds of global, multilingual websites, one on Strapi, one on Yext, and one with no CMS.
-description: Three rebuilds of global, multilingual websites (on Strapi, on Yext, and with no CMS), led as tech lead for teams of 5–7 engineers.
+summary: Led three full website rebuilds, one on Strapi, one on Yext, and one with no CMS, two of them multilingual.
+description: Three full website rebuilds (on Strapi, on Yext, and with no CMS), two of them multilingual, led as tech lead.
 role: Tech lead, teams of 5–7
 order: 1
 metrics:
@@ -37,11 +37,11 @@ stack:
   - Playwright
 ---
 
-I've led teams of 5–7 engineers on three full rebuilds of global, multilingual websites, in 7 to 11 locales. Each one used a different content setup: Strapi, Yext, and no CMS at all.
+I've led three full website rebuilds, two of them multilingual (7 languages on one, 11 locales on the other). Each one used a different content setup: Strapi, Yext, and no CMS at all.
 
 ## Corporate site on Strapi
 
-The largest of the three is a corporate marketing site of 4,000+ pages. The frontend is Astro with React islands and Tailwind CSS v4, and it reads content from a Strapi 5 backend on PostgreSQL that I built and ran.
+The largest of the three is a corporate marketing site of 4,000+ pages across 7 languages. The frontend is Astro with React islands and Tailwind CSS v4, and it reads content from a Strapi 5 backend on PostgreSQL that I built and ran.
 
 I modeled the content as pages assembled from an atomic-design component hierarchy, with dynamic zones so marketing teams can compose and update landing pages without waiting on engineering. Strapi lifecycle hooks invalidate caches when content changes and trigger CI pipelines, for example to rebuild redirects. Search runs on Meilisearch.
 
@@ -49,7 +49,7 @@ Measured with Lighthouse, Performance went from 22–31 to 97–98, LCP from 14.
 
 ## Location pages on Yext
 
-A location-pages site built with React on Yext Pages, Yext's static site generator. It uses stream-based and static page templates, Yext's headless search for the locator, and reviews and nearby-location components. Content comes through the Yext Management and Content Delivery APIs.
+A rebuild and redesign of a fitness chain's location pages for 100+ gyms, moved from Yext's legacy platform to React on Yext Pages, Yext's static site generator. It uses stream-based and static page templates, Yext's headless search for the locator, and reviews and nearby-location components. Content comes through the Yext Management and Content Delivery APIs.
 
 ## Marketing site and blog with no CMS
 
