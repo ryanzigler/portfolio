@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import LoadTimeline from '@/components/LoadTimeline.astro';
 import MetricList from '@/components/MetricList.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getSite } from '@/lib/content';
@@ -27,7 +28,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const {
   entry,
   entry: {
-    data: { description, link, metrics, role, stack, summary, title },
+    data: { description, link, metrics, role, stack, summary, timeline, title },
   },
   nextEntry,
 } = Astro.props;
@@ -67,12 +68,16 @@ const { name } = await getSite();
         </p>
       </header>
 
-      <section
-        aria-label="Results"
-        class="rounded-2xl border border-line bg-surface p-6 sm:p-8"
-      >
-        <MetricList metrics={metrics} />
-      </section>
+      {timeline === undefined ? (
+        <section
+          aria-label="Results"
+          class="rounded-2xl border border-line bg-surface p-6 sm:p-8"
+        >
+          <MetricList metrics={metrics} />
+        </section>
+      ) : (
+        <LoadTimeline metrics={metrics} timeline={timeline} />
+      )}
 
       <div
         class="grid gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-20"

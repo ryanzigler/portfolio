@@ -26,7 +26,7 @@ stack:
   - GitHub Actions
 ---
 
-The company's entire client-side A/B experimentation platform runs on an internal tooling monorepo. It is about 64,000 lines of TypeScript across 13 packages. I architected it and still maintain it, and I'm the #2 contributor by commit volume (~958 commits).
+The company's entire client-side A/B experimentation platform runs on an internal tooling monorepo. It is about 64,000 lines of TypeScript across 13 packages. I architected and maintain it, and I'm the #2 contributor by commit volume (~958 commits).
 
 The largest package is the compilation engine. It bundles and transpiles experiments with esbuild and Babel, runs a CSS pipeline (PostCSS, Tailwind, Sass, CSS Modules, cssnano), and validates its commands with Zod schemas. The CLI bundles a local dev server (Express and Socket.IO) into the binary. A VS Code and Cursor extension embeds an MCP server that exposes compile, sync, and push tools to AI agents. A set of CI binaries handles automated sync, cleanup, and reporting.
 

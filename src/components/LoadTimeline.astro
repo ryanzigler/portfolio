@@ -3,7 +3,7 @@ import MetricTerm from '@/components/MetricTerm.astro';
 import Toggle from '@/components/ui/Toggle.astro';
 import { getGlossaryTerm } from '@/lib/content';
 import { isDurationMetric, type Metric } from '@/schemas/metrics';
-import type { Timeline } from '@/schemas/pages';
+import type { Timeline } from '@/schemas/work';
 
 interface Props {
   metrics: Metric[];
@@ -43,8 +43,6 @@ const ticks = Array.from({ length: axisSeconds }, (_, second) => `${second}s`);
 
 const toBarWidth = (seconds: number) =>
   `${Math.max(0.6, (seconds / axisSeconds) * 100)}%`;
-
-const comparedMetrics = metrics.filter((metric) => metric.before !== undefined);
 ---
 
 <figure
@@ -94,7 +92,7 @@ const comparedMetrics = metrics.filter((metric) => metric.before !== undefined);
     <dl
       class="mt-8 grid grid-cols-2 gap-x-10 gap-y-6 border-t border-line pt-6 sm:flex sm:flex-wrap"
     >
-      {comparedMetrics.map(({ after, before, label, term }) => (
+      {metrics.map(({ after, before, label, term }) => (
         <div class="flex flex-col-reverse">
           <dt class="font-mono text-xs tracking-wider text-muted uppercase">
             {term === undefined ? (
@@ -105,7 +103,14 @@ const comparedMetrics = metrics.filter((metric) => metric.before !== undefined);
           </dt>
           <dd class="text-4xl font-bold tracking-tighter text-accent sm:text-5xl timeline-before:text-warn">
             <span class="timeline-before:hidden">{after}</span>
-            <span class="hidden timeline-before:inline">{before}</span>
+            <span class="hidden timeline-before:inline">
+              {before ?? (
+                <>
+                  <span aria-hidden="true">—</span>
+                  <span class="sr-only">not measured</span>
+                </>
+              )}
+            </span>
           </dd>
         </div>
       ))}

@@ -1,7 +1,7 @@
 ---
-title: Multilingual site rebuilds and performance
-summary: Led teams of 5–7 engineers on full rebuilds of global sites spanning 4,000+ pages and 7–11 locales.
-description: Full rebuilds of global, multilingual websites that took Lighthouse Performance from 22–31 to 97–98 and LCP from 14.4s to 0.8s.
+title: Multilingual site rebuilds
+summary: Led three full website rebuilds, one on Strapi, one on Yext, and one with no CMS, two of them multilingual.
+description: Three full website rebuilds (on Strapi, on Yext, and with no CMS), two of them multilingual, led as tech lead.
 role: Tech lead, teams of 5–7
 order: 1
 metrics:
@@ -22,25 +22,35 @@ metrics:
   - label: CLS
     term: CLS
     after: '0'
-highlight:
-  label: CI build time
-  value: −77%
-  detail: 30+ minutes down to 7.
+timeline:
+  caption: The Strapi rebuild, before and after, measured with Lighthouse
 stack:
+  - Astro
+  - React
+  - TypeScript
+  - Tailwind CSS
   - i18next
-  - Smartling
-  - Contentful
-  - Sanity
   - Strapi
-  - Yext
+  - PostgreSQL
+  - Meilisearch
+  - Yext Pages
+  - Playwright
 ---
 
-As a Staff Engineer, I led teams of 5–7 engineers on multiple full redesigns and rebuilds of global, multilingual websites. The sites spanned 4,000+ pages and 7–11 locales. The rebuilds drove improvements across UX, messaging, SEO, and performance through iterative experimentation.
+I've led three full website rebuilds, two of them multilingual (7 languages on one, 11 locales on the other). Each one used a different content setup: Strapi, Yext, and no CMS at all.
 
-Performance changed the most. Lighthouse Performance went from 22–31 to 97–98, LCP went from 14.4s to 0.8s, and TBT went from 2,100ms to 100ms, with CLS at 0. Accessibility scored 98–100 and SEO scored 100.
+## Corporate site on Strapi
 
-On one of the rebuilds, CI builds took 30+ minutes. I cut that by 77%, to 7 minutes, through build pipeline optimization.
+The largest of the three is a corporate marketing site of 4,000+ pages across 7 languages. The frontend is Astro with React islands and Tailwind CSS v4, and it reads content from a Strapi 5 backend on PostgreSQL that I built and ran.
 
-On the full multi-locale sites (11 locales), localization runs through i18next (with astro-i18next and react-i18next), namespace-organized translation files, localized routing, and a Smartling translation pipeline.
+I modeled the content as pages assembled from an atomic-design component hierarchy, with dynamic zones so marketing teams can compose and update landing pages without waiting on engineering. Strapi lifecycle hooks invalidate caches when content changes and trigger CI pipelines, for example to rebuild redirects. Search runs on Meilisearch.
 
-I also designed the CMS and the reusable template systems. Marketing teams launch and update landing pages themselves rather than waiting on engineering, so they ship faster without an engineering bottleneck. I've built those systems on Contentful, Sanity, Strapi, and Yext.
+Measured with Lighthouse, Performance went from 22–31 to 97–98, LCP from 14.4s to 0.8s, and TBT from 2,100ms to 100ms, with CLS at 0. Accessibility reached 98–100 and SEO 100. CI builds had taken more than 30 minutes; I optimized the build pipeline and cut that by 77%, to 7 minutes.
+
+## Location pages on Yext
+
+A rebuild and redesign of a fitness chain's location pages for 100+ gyms, moved from Yext's legacy platform to React on Yext Pages, Yext's static site generator. It uses stream-based and static page templates, Yext's headless search for the locator, and reviews and nearby-location components. Content comes through the Yext Management and Content Delivery APIs.
+
+## Marketing site and blog with no CMS
+
+A marketing site and blog in 11 locales, built with Astro, React 19 with the React Compiler, and Tailwind CSS v4. Content lives in the repo as Astro content collections rather than in a CMS. Localization uses i18next (with astro-i18next and react-i18next), translation files organized by namespace, and localized routing. Testing runs on Playwright.

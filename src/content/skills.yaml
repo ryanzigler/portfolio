@@ -22,7 +22,7 @@
 - id: cms
   order: 6
   label: CMS
-  skills: [Contentful, Sanity, Strapi]
+  skills: [Strapi, Yext, Contentful, Sanity]
 - id: platforms
   order: 7
   label: Platforms

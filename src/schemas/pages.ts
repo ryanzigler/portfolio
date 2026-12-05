@@ -23,16 +23,12 @@ const how = section.extend({
     .min(1),
 });
 
-const timeline = z.object({ caption: z.string() });
-export type Timeline = z.output<typeof timeline>;
-
 export const homePage = pageHeader.extend({
   about: section,
   featured: reference('work'),
   how,
   layout: z.literal('home'),
   lede: z.string(),
-  timeline,
   work: section,
 });
 export type PageHeader = z.output<typeof pageHeader>;
